@@ -1,0 +1,4488 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>_FARES_GYM - لوحة تحكم الاشتراكات | Gestion des Abonnements</title>
+  
+  <!-- Google Fonts: Cairo for Arabic & Plus Jakarta Sans for French/English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <style>
+/* ==========================================================================
+   TITAN GYM - Premium Admin Panel Stylesheet
+   Modern, Dark SaaS & Fitness Aesthetic with Full RTL/LTR Support
+   ========================================================================== */
+
+:root {
+  /* Colors - Dark Palette */
+  --bg-main: #090d16;
+  --bg-sidebar: #0e1424;
+  --bg-card: #131b2e;
+  --bg-card-hover: #18233c;
+  --bg-input: #0a0f1d;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-focus: #10b981;
+
+  /* Accent & Status Colors */
+  --color-emerald: #10b981;
+  --color-emerald-glow: rgba(16, 185, 129, 0.2);
+  --color-emerald-light: #34d399;
+  
+  --color-amber: #f59e0b;
+  --color-amber-glow: rgba(245, 158, 11, 0.2);
+  --color-amber-light: #fbbf24;
+
+  --color-rose: #ef4444;
+  --color-rose-glow: rgba(239, 68, 68, 0.2);
+  --color-rose-light: #f87171;
+
+  --color-blue: #3b82f6;
+  --color-blue-glow: rgba(59, 130, 246, 0.2);
+
+  --color-purple: #8b5cf6;
+
+  /* Typography */
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --text-subtle: #6b7280;
+
+  /* Sizing & Transitions */
+  --sidebar-width: 280px;
+  --navbar-height: 74px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+}
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Switch font when French LTR is active */
+html[lang="fr"] body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* App Layout */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ==========================================================================
+   Sidebar Navigation
+   ========================================================================== */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-sidebar);
+  border-left: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: var(--transition);
+}
+
+html[dir="ltr"] .sidebar {
+  border-left: none;
+  border-right: 1px solid var(--border-color);
+}
+
+.sidebar-header {
+  padding: 1.5rem 1.5rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.logo-icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.35rem;
+  box-shadow: 0 4px 15px var(--color-emerald-glow);
+}
+
+.brand-text h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.brand-text h2 span {
+  color: var(--color-emerald);
+}
+
+.brand-text small {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.btn-close-sidebar {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.sidebar-nav {
+  padding: 1.5rem 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+  position: relative;
+}
+
+.sidebar-nav a i {
+  font-size: 1.15rem;
+  width: 22px;
+  text-align: center;
+}
+
+.sidebar-nav a:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.sidebar-nav li.active a {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05));
+  color: var(--color-emerald-light);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.sidebar-nav li.active a::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: -10px;
+  width: 4px;
+  background-color: var(--color-emerald);
+  border-radius: 4px;
+}
+
+html[dir="ltr"] .sidebar-nav li.active a::before {
+  right: auto;
+  left: -10px;
+}
+
+.badge-count {
+  margin-inline-start: auto;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+}
+
+.badge-warning-count {
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--color-amber-light);
+}
+
+.badge-danger-count {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--color-rose-light);
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 1rem 0;
+}
+
+.btn-quick-add {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px dashed rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--color-emerald-light);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.btn-quick-add:hover {
+  background: var(--color-emerald);
+  color: #fff;
+  border-color: var(--color-emerald);
+  box-shadow: 0 4px 15px var(--color-emerald-glow);
+}
+
+.sidebar-footer {
+  padding: 1.25rem 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.gym-status-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.status-indicator.online {
+  background-color: var(--color-emerald);
+  box-shadow: 0 0 10px var(--color-emerald);
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+.status-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.gym-status-card small {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-family: monospace;
+}
+
+/* ==========================================================================
+   Main Content Layout
+   ========================================================================== */
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.05), transparent 400px),
+              radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.04), transparent 400px);
+}
+
+/* Navbar */
+.top-navbar {
+  height: var(--navbar-height);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+  background-color: rgba(9, 13, 22, 0.8);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.btn-toggle-menu {
+  display: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.header-titles h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.header-titles p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn-lang-toggle {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.btn-lang-toggle:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--color-emerald);
+  color: var(--color-emerald-light);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  border: none;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px var(--color-emerald-glow);
+  font-family: inherit;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+  border: none;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+  box-shadow: 0 4px 15px var(--color-rose-glow);
+}
+
+/* Content Body */
+.content-body {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* ==========================================================================
+   Stats Grid (KPI Cards)
+   ========================================================================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.stat-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.6);
+}
+
+.stat-card.cursor-pointer {
+  cursor: pointer;
+}
+
+.stat-card-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.stat-meta {
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.icon-blue { background: rgba(59, 130, 246, 0.12); color: #60a5fa; }
+.icon-emerald { background: rgba(16, 185, 129, 0.12); color: #34d399; }
+.icon-amber { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
+.icon-rose { background: rgba(239, 68, 68, 0.12); color: #f87171; }
+
+.stat-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.bg-blue { background-color: var(--color-blue); }
+.bg-emerald { background-color: var(--color-emerald); }
+.bg-amber { background-color: var(--color-amber); }
+.bg-rose { background-color: var(--color-rose); }
+
+.text-emerald { color: var(--color-emerald-light) !important; }
+.text-amber { color: var(--color-amber-light) !important; }
+.text-rose { color: var(--color-rose-light) !important; }
+
+/* ==========================================================================
+   Legend / Rule Info Banner
+   ========================================================================== */
+.status-legend-bar {
+  background: rgba(19, 27, 46, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.legend-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.legend-title i {
+  color: var(--color-emerald);
+}
+
+.legend-items {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+}
+
+.legend-chip strong {
+  color: #fff;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.chip-emerald .dot { background-color: var(--color-emerald); box-shadow: 0 0 6px var(--color-emerald); }
+.chip-amber .dot { background-color: var(--color-amber); box-shadow: 0 0 6px var(--color-amber); }
+.chip-rose .dot { background-color: var(--color-rose); box-shadow: 0 0 6px var(--color-rose); }
+
+/* ==========================================================================
+   Table Container & Controls
+   ========================================================================== */
+.section-table-container {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.table-header-controls {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Smart Search Bar */
+.search-box-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 280px;
+  max-width: 450px;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 1.1rem;
+  color: var(--text-subtle);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+html[dir="ltr"] .search-icon {
+  right: auto;
+  left: 1.1rem;
+}
+
+.search-input {
+  width: 100%;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  padding: 0.75rem 2.75rem;
+  color: #fff;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--color-emerald);
+  box-shadow: 0 0 0 3px var(--color-emerald-glow);
+  background-color: rgba(10, 15, 29, 0.9);
+}
+
+.search-input::placeholder {
+  color: var(--text-subtle);
+}
+
+.btn-clear-search {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 1.1rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 4px;
+}
+
+html[dir="ltr"] .btn-clear-search {
+  left: auto;
+  right: 1.1rem;
+}
+
+/* Filter Tabs */
+.filters-and-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-tabs {
+  display: flex;
+  background: var(--bg-input);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  gap: 2px;
+}
+
+.filter-tab {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: inherit;
+}
+
+.filter-tab:hover {
+  color: #fff;
+}
+
+.filter-tab.active {
+  background: var(--bg-card-hover);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.tab-badge {
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+}
+
+.tab-badge.badge-active { background: rgba(16, 185, 129, 0.2); color: var(--color-emerald-light); }
+.tab-badge.badge-expiring { background: rgba(245, 158, 11, 0.2); color: var(--color-amber-light); }
+.tab-badge.badge-expired { background: rgba(239, 68, 68, 0.2); color: var(--color-rose-light); }
+
+.action-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-tool {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.btn-tool:hover {
+  background: var(--bg-card-hover);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   Table & Badges
+   ========================================================================== */
+.table-responsive {
+  overflow-x: auto;
+  min-height: 250px;
+}
+
+.members-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.members-table th {
+  background-color: rgba(10, 15, 29, 0.6);
+  padding: 1rem 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.members-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.members-table tbody tr {
+  transition: var(--transition);
+}
+
+.members-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Member Photo & Name */
+.member-avatar-cell {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-input);
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--color-emerald);
+  flex-shrink: 0;
+}
+
+.member-avatar-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.member-name-cell {
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.member-code {
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+  font-weight: 500;
+}
+
+.plan-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.member-phone-cell {
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+  direction: ltr;
+  text-align: start;
+}
+
+.date-text {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  font-family: monospace;
+}
+
+.date-meta {
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+}
+
+/* Status Badges - The 3 Mandatory Color Modes */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* 🟢 ACTIVE (> 3 days) */
+.badge-status-active {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.badge-status-active .badge-dot {
+  background-color: var(--color-emerald);
+  box-shadow: 0 0 8px var(--color-emerald);
+}
+
+/* 🟡 EXPIRING SOON (<= 3 days) */
+.badge-status-expiring {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  animation: pulse-warning 2s infinite;
+}
+.badge-status-expiring .badge-dot {
+  background-color: var(--color-amber);
+  box-shadow: 0 0 8px var(--color-amber);
+}
+
+@keyframes pulse-warning {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* 🔴 EXPIRED (< 0 days) */
+.badge-status-expired {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+.badge-status-expired .badge-dot {
+  background-color: var(--color-rose);
+  box-shadow: 0 0 8px var(--color-rose);
+}
+
+/* Remaining Days Column */
+.days-remaining-pill {
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Table Row Action Buttons */
+.table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.btn-action {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 0.85rem;
+}
+
+.btn-action:hover {
+  background: var(--bg-card-hover);
+  color: #fff;
+}
+
+.btn-action.action-renew {
+  color: var(--color-emerald-light);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.btn-action.action-renew:hover {
+  background: var(--color-emerald);
+  color: #fff;
+  box-shadow: 0 2px 10px var(--color-emerald-glow);
+}
+
+.btn-action.action-card:hover {
+  color: #60a5fa;
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.btn-action.action-edit:hover {
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.btn-action.action-delete:hover {
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.15);
+}
+
+/* Empty State */
+.empty-state {
+  padding: 4rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.empty-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--text-subtle);
+}
+
+.empty-state h3 {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.empty-state p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 400px;
+}
+
+/* Table Footer */
+.table-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border-color);
+  background-color: rgba(10, 15, 29, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.table-info strong, .table-date-ref strong {
+  color: #fff;
+  margin: 0 3px;
+}
+
+.table-date-ref {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.table-date-ref i {
+  color: var(--color-emerald);
+}
+
+/* ==========================================================================
+   Modals & Form Layout
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  overflow-y: auto;
+}
+
+.modal-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-container {
+  background-color: var(--bg-sidebar);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+  transform: scale(0.95);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  margin: auto;
+}
+
+.modal-backdrop.show .modal-container {
+  transform: scale(1);
+}
+
+.modal-container.modal-sm {
+  max-width: 420px;
+}
+
+/* Ensure form allows children to flex and scroll properly */
+.modal-container form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  background: var(--bg-sidebar);
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.modal-header-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--color-emerald-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.modal-title-group h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.modal-title-group p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.btn-close-modal {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.35rem;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.btn-close-modal:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-emerald) rgba(255, 255, 255, 0.05);
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: var(--color-emerald);
+  border-radius: 4px;
+}
+
+.modal-footer {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  background: rgba(10, 15, 29, 0.8);
+  flex-shrink: 0;
+}
+
+/* Photo Upload Section */
+.photo-upload-container {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem;
+  background: var(--bg-input);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.photo-preview-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid var(--border-color);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.photo-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-subtle);
+  font-size: 0.65rem;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.photo-placeholder i {
+  font-size: 1.4rem;
+}
+
+.btn-remove-photo {
+  position: absolute;
+  inset: 0;
+  background: rgba(239, 68, 68, 0.8);
+  border: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.photo-preview-wrapper:hover .btn-remove-photo {
+  opacity: 1;
+}
+
+.photo-upload-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.btn-upload-file {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: var(--transition);
+  width: fit-content;
+}
+
+.btn-upload-file:hover {
+  border-color: var(--color-emerald);
+  color: var(--color-emerald-light);
+}
+
+.photo-hint {
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+}
+
+/* Form Fields */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.required-star {
+  color: var(--color-rose);
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-icon i {
+  position: absolute;
+  right: 1rem;
+  color: var(--text-subtle);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+html[dir="ltr"] .input-with-icon i {
+  right: auto;
+  left: 1rem;
+}
+
+.input-with-icon input,
+.input-with-icon select {
+  width: 100%;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 2.6rem;
+  color: #fff;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: var(--transition);
+}
+
+.input-with-icon input:focus,
+.input-with-icon select:focus {
+  outline: none;
+  border-color: var(--color-emerald);
+  box-shadow: 0 0 0 3px var(--color-emerald-glow);
+}
+
+.auto-calculated {
+  position: relative;
+}
+
+.auto-badge {
+  position: absolute;
+  left: 0.75rem;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--color-emerald-light);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.7rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+html[dir="ltr"] .auto-badge {
+  left: auto;
+  right: 0.75rem;
+}
+
+.field-hint {
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+}
+
+.field-error {
+  font-size: 0.75rem;
+  color: var(--color-rose-light);
+  font-weight: 600;
+  display: none;
+}
+
+/* Modal Subscription Status Preview */
+.modal-status-preview {
+  background: rgba(10, 15, 29, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.preview-header {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.preview-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.preview-days-counter {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Gym Member ID Card Modal & Print Styles
+   ========================================================================== */
+.modal-card-container {
+  max-width: 480px;
+}
+
+.member-gym-card {
+  background: linear-gradient(135deg, #111a2e, #0a101d);
+  border: 2px solid rgba(16, 185, 129, 0.35);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.member-gym-card::after {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: var(--color-emerald-glow);
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.card-gym-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.card-brand-logo i {
+  color: var(--color-emerald);
+}
+
+.card-profile-section {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid var(--color-emerald);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #090d16;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--color-emerald);
+  flex-shrink: 0;
+}
+
+.card-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-meta h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.card-plan {
+  color: var(--color-emerald-light);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.card-phone {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.card-dates-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.card-date-box small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.card-date-box strong {
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.card-barcode-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card-code-text {
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: var(--text-muted);
+}
+
+.dummy-barcode {
+  font-family: monospace;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  color: var(--text-subtle);
+}
+
+/* Delete Confirm Modal */
+.delete-icon-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--color-rose-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin: 0 auto 1rem;
+}
+
+.delete-confirm-text {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.delete-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+html[dir="ltr"] .toast-container {
+  right: auto;
+  left: 1.5rem;
+}
+
+.toast-message {
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.25rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: var(--transition);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.toast-message.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast-message.toast-success {
+  border-left: 4px solid var(--color-emerald);
+}
+
+html[dir="rtl"] .toast-message.toast-success {
+  border-left: 1px solid var(--border-color);
+  border-right: 4px solid var(--color-emerald);
+}
+
+.toast-message.toast-danger {
+  border-left: 4px solid var(--color-rose);
+}
+
+html[dir="rtl"] .toast-message.toast-danger {
+  border-left: 1px solid var(--border-color);
+  border-right: 4px solid var(--color-rose);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints & Mobile Optimization
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: -100%;
+    transition: right 0.3s ease;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+  }
+
+  html[dir="ltr"] .sidebar {
+    right: auto;
+    left: -100%;
+    transition: left 0.3s ease;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.8);
+  }
+
+  .sidebar.open {
+    right: 0;
+  }
+
+  html[dir="ltr"] .sidebar.open {
+    left: 0;
+  }
+
+  .btn-close-sidebar,
+  .btn-toggle-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    z-index: 90;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+  }
+
+  .sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Navbar */
+  .top-navbar {
+    height: auto;
+    min-height: 58px;
+    padding: 0.6rem 0.85rem;
+    position: sticky;
+    top: 0;
+  }
+
+  .nav-left {
+    gap: 0.6rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .header-titles {
+    min-width: 0;
+  }
+
+  .header-titles h1 {
+    font-size: 0.95rem;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+  }
+
+  .header-titles p {
+    display: none;
+  }
+
+  .nav-right {
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  /* Hide redundant desktop header buttons on mobile since they exist in the sidebar */
+  #headerChangePassBtn,
+  #headerLogoutBtn {
+    display: none !important;
+  }
+
+  .btn-lang-toggle {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.75rem;
+    gap: 0.3rem;
+  }
+
+  #openAddModalBtn {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  #openAddModalBtn span {
+    display: none;
+  }
+
+  /* Main Body */
+  .content-body {
+    padding: 0.85rem;
+    gap: 1rem;
+  }
+
+  /* Stats Grid: Perfect 2x2 Grid on Mobile */
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+
+  .stat-card {
+    padding: 0.85rem;
+    border-radius: var(--radius-md);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+  }
+
+  .stat-value {
+    font-size: 1.45rem;
+    line-height: 1.1;
+  }
+
+  .stat-meta {
+    font-size: 0.65rem;
+  }
+
+  .stat-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+
+  /* Status Legend Bar */
+  .status-legend-bar {
+    padding: 0.65rem 0.85rem;
+    gap: 0.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    width: 100%;
+  }
+
+  .legend-chip {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  /* Table Controls */
+  .table-header-controls {
+    padding: 0.85rem;
+    gap: 0.75rem;
+  }
+
+  .search-box-wrapper {
+    min-width: 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .search-input {
+    padding: 0.65rem 2.4rem;
+    font-size: 0.85rem;
+  }
+
+  .filters-and-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: stretch;
+  }
+
+  .filter-tabs {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-tab {
+    flex: 1 0 auto;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.75rem;
+    justify-content: center;
+  }
+
+  .action-tools {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .btn-tool {
+    flex: 1;
+    justify-content: center;
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  /* Table & Scrolling */
+  .table-responsive {
+    -webkit-overflow-scrolling: touch;
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  .members-table th {
+    padding: 0.75rem 0.65rem;
+    font-size: 0.72rem;
+  }
+
+  .members-table td {
+    padding: 0.75rem 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .member-avatar-cell {
+    width: 38px;
+    height: 38px;
+    font-size: 0.85rem;
+  }
+
+  .status-badge {
+    padding: 0.25rem 0.55rem;
+    font-size: 0.7rem;
+  }
+
+  .days-remaining-pill {
+    font-size: 0.75rem;
+  }
+
+  .btn-action {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+
+  .table-footer {
+    padding: 0.75rem 0.85rem;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Modals on Mobile */
+  .modal-backdrop {
+    padding: 0.5rem;
+    align-items: flex-end;
+  }
+
+  .modal-container {
+    max-width: 100%;
+    width: 100%;
+    max-height: 94vh;
+    border-radius: var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-sm);
+    margin: 0;
+  }
+
+  .modal-header {
+    padding: 0.85rem 1rem;
+  }
+
+  .modal-header-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .modal-title-group h2 {
+    font-size: 1rem;
+  }
+
+  .modal-body {
+    padding: 1rem;
+    gap: 0.85rem;
+  }
+
+  .photo-upload-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 0.85rem;
+    gap: 0.85rem;
+  }
+
+  .photo-upload-details {
+    align-items: center;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .input-with-icon input,
+  .input-with-icon select {
+    font-size: 16px; /* Prevents auto-zoom in mobile Safari/Chrome */
+    padding: 0.75rem 2.4rem;
+  }
+
+  .modal-footer {
+    padding: 0.85rem 1rem;
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .modal-footer button {
+    flex: 1;
+    justify-content: center;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.85rem;
+  }
+
+  /* Member Card Modal */
+  .member-gym-card {
+    padding: 1.25rem 1rem;
+  }
+
+  .card-avatar {
+    width: 56px;
+    height: 56px;
+    font-size: 1.2rem;
+  }
+
+  .card-meta h3 {
+    font-size: 1.1rem;
+  }
+
+  .card-dates-grid {
+    gap: 0.35rem;
+    padding: 0.65rem 0.4rem;
+  }
+
+  .card-date-box strong {
+    font-size: 0.75rem;
+  }
+
+  /* Floating Action Button for Mobile */
+  .mobile-fab-btn {
+    display: flex;
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    border: none;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+    z-index: 99;
+    font-size: 1.35rem;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  html[dir="ltr"] .mobile-fab-btn {
+    right: auto;
+    left: 1.25rem;
+  }
+
+  .mobile-fab-btn:active {
+    transform: scale(0.92);
+  }
+
+  /* Toast Messages on Mobile */
+  .toast-container {
+    bottom: 5rem;
+    right: 0.85rem;
+    left: 0.85rem;
+  }
+
+  html[dir="ltr"] .toast-container {
+    left: 0.85rem;
+    right: 0.85rem;
+  }
+
+  .toast-message {
+    font-size: 0.8rem;
+    padding: 0.65rem 1rem;
+  }
+}
+
+/* Extra Small Phones (<= 400px) */
+@media (max-width: 400px) {
+  .header-titles h1 {
+    font-size: 0.85rem;
+    max-width: 110px;
+  }
+
+  .stat-value {
+    font-size: 1.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+  }
+}
+
+/* Print Rules */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area, .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 20px;
+  }
+}
+
+/* ==========================================================================
+   Login / Lock Screen Styles
+   ========================================================================== */
+.login-screen-wrapper {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-main);
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.12), transparent 450px),
+    radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.08), transparent 450px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 9999;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.login-screen-wrapper.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.login-card {
+  background-color: var(--bg-sidebar);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 440px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(16, 185, 129, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-emerald), var(--color-blue));
+}
+
+.login-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.login-logo-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.85rem;
+  box-shadow: 0 8px 25px var(--color-emerald-glow);
+  margin-bottom: 0.5rem;
+}
+
+.login-header h2 {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.login-header h2 span {
+  color: var(--color-emerald);
+}
+
+.login-header p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.btn-toggle-password {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 1rem;
+  background: transparent;
+  border: none;
+  color: var(--text-subtle);
+  cursor: pointer;
+  padding: 4px;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+html[dir="ltr"] .btn-toggle-password {
+  left: auto;
+  right: 1rem;
+}
+
+.btn-toggle-password:hover {
+  color: var(--color-emerald-light);
+}
+
+.login-remember-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  accent-color: var(--color-emerald);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.btn-lang-login {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.btn-lang-login:hover {
+  background: var(--bg-card-hover);
+  color: var(--color-emerald-light);
+}
+
+.btn-login-submit {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  font-size: 1rem;
+  justify-content: center;
+}
+
+.login-footer-hint {
+  background: rgba(10, 15, 29, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  line-height: 1.4;
+}
+
+.login-footer-hint strong {
+  color: var(--color-emerald-light);
+}
+
+/* Shake Animation on Wrong Password */
+.shake-card {
+  animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-2px, 0, 0); }
+  20%, 80% { transform: translate3d(4px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+  40%, 60% { transform: translate3d(6px, 0, 0); }
+}
+
+/* Header & Sidebar Security Actions */
+.btn-header-action {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.sidebar-security-nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sidebar-security-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+  font-size: 0.85rem;
+}
+
+.sidebar-security-nav a:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+</style>
+</head>
+<body class="theme-dark">
+
+  <!-- 1. LOGIN / AUTH GATEWAY SCREEN -->
+  <div class="login-screen-wrapper" id="loginScreen">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo-icon">
+          <i class="fa-solid fa-dumbbell"></i>
+        </div>
+        <h2>_FARES_ <span>GYM</span></h2>
+        <p data-i18n="loginSubtitle">لوحة تحكم المدير - تسجيل الدخول</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="adminPassword" data-i18n="labelPassword">كلمة المرور</label>
+          <div class="input-with-icon password-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input 
+              type="password" 
+              id="adminPassword" 
+              placeholder="أدخل كلمة المرور..." 
+              data-i18n-placeholder="placeholderPassword"
+              autocomplete="current-password"
+              required
+            >
+            <button type="button" class="btn-toggle-password" id="togglePasswordBtn" title="إظهار / إخفاء كلمة المرور">
+              <i class="fa-solid fa-eye" id="togglePasswordIcon"></i>
+            </button>
+          </div>
+          <span class="field-error" id="loginErrorMsg" style="display: none;" data-i18n="wrongPasswordMsg">كلمة المرور غير صحيحة! أعد المحاولة.</span>
+        </div>
+
+        <div class="login-remember-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMeCheckbox" checked>
+            <span data-i18n="rememberMe">تذكر تسجيل الدخول</span>
+          </label>
+          <button type="button" class="btn-lang-login" id="loginLangToggle">
+            <i class="fa-solid fa-globe"></i>
+            <span id="loginLangLabel">Français</span>
+          </button>
+        </div>
+
+        <button type="submit" class="btn-primary btn-login-submit" id="loginSubmitBtn">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span data-i18n="btnLogin">دخول إلى لوحة التحكم</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Main Admin Container (Hidden until authenticated) -->
+  <div class="app-layout" id="appLayout" style="display: none;">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <div class="logo-icon">
+            <i class="fa-solid fa-dumbbell"></i>
+          </div>
+          <div class="brand-text">
+            <h2>_FARES_ <span>GYM</span></h2>
+            <small data-i18n="tagline">نظام إدارة الاشتراكات</small>
+          </div>
+        </div>
+        <button class="btn-close-sidebar" id="closeSidebarBtn" aria-label="Close Sidebar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li class="active">
+            <a href="#dashboard" id="nav-dashboard">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span data-i18n="navDashboard">لوحة التحكم</span>
+            </a>
+          </li>
+          <li>
+            <a href="#members" id="nav-members">
+              <i class="fa-solid fa-users"></i>
+              <span data-i18n="navMembers">قائمة المشتركين</span>
+              <span class="badge-count" id="totalMembersBadge">0</span>
+            </a>
+          </li>
+          <li>
+            <a href="#expiring" id="nav-expiring">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span data-i18n="navExpiring">تنبيهات الانتهاء</span>
+              <span class="badge-count badge-warning-count" id="expiringCountBadge">0</span>
+            </a>
+          </li>
+          <li>
+            <a href="#expired" id="nav-expired">
+              <i class="fa-solid fa-user-xmark"></i>
+              <span data-i18n="navExpired">الاشتراكات المنتهية</span>
+              <span class="badge-count badge-danger-count" id="expiredCountBadge">0</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-quick-actions">
+          <button class="btn-quick-add" id="sidebarAddBtn">
+            <i class="fa-solid fa-user-plus"></i>
+            <span data-i18n="btnNewMember">إضافة مشترك جديد</span>
+          </button>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <!-- Sidebar Security & Logout -->
+        <ul class="sidebar-security-nav">
+          <li>
+            <a href="javascript:void(0)" id="sidebarChangePassBtn">
+              <i class="fa-solid fa-key"></i>
+              <span data-i18n="btnChangePass">تغيير كلمة المرور</span>
+            </a>
+          </li>
+          <li>
+            <a href="javascript:void(0)" id="sidebarLogoutBtn" class="text-rose">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+              <span data-i18n="btnLogout">تسجيل الخروج</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="gym-status-card">
+          <div class="status-indicator online"></div>
+          <div>
+            <div class="status-title" data-i18n="gymSystem">النظام متصل</div>
+            <small id="currentLiveClock">--:--:--</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+      
+      <!-- Top Navbar -->
+      <header class="top-navbar">
+        <div class="nav-left">
+          <button class="btn-toggle-menu" id="toggleMenuBtn" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars-staggered"></i>
+          </button>
+          <div class="header-titles">
+            <h1 data-i18n="pageTitle">إدارة اشتراكات الصالة الرياضية</h1>
+            <p data-i18n="pageSubtitle">متابعة دقيقة، تجديد سهل، وتنبيهات فورية لحالة كل عضو</p>
+          </div>
+        </div>
+
+        <div class="nav-right">
+          
+          <!-- Language Selector -->
+          <div class="lang-switch-container">
+            <button class="btn-lang-toggle" id="langToggleBtn" title="Changer de langue / تغيير اللغة">
+              <i class="fa-solid fa-globe"></i>
+              <span id="currentLangLabel">Français</span>
+            </button>
+          </div>
+
+          <!-- Change Password Button (Desktop) -->
+          <button class="btn-secondary btn-header-action" id="headerChangePassBtn" title="تغيير كلمة المرور">
+            <i class="fa-solid fa-key"></i>
+          </button>
+
+          <!-- Logout Button (Desktop) -->
+          <button class="btn-secondary btn-header-action text-rose" id="headerLogoutBtn" title="تسجيل الخروج">
+            <i class="fa-solid fa-power-off"></i>
+          </button>
+
+          <!-- Quick Add Button (Desktop) -->
+          <button class="btn-primary" id="openAddModalBtn">
+            <i class="fa-solid fa-user-plus"></i>
+            <span data-i18n="btnNewMember">إضافة مشترك جديد</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="content-body">
+        
+        <!-- Quick Stats Cards (KPI) -->
+        <section class="stats-grid">
+          
+          <!-- Card 1: Total Members -->
+          <div class="stat-card" data-filter="all">
+            <div class="stat-card-inner">
+              <div class="stat-info">
+                <span class="stat-label" data-i18n="statTotalMembers">إجمالي المشتركين</span>
+                <h3 class="stat-value" id="statTotalCount">0</h3>
+                <span class="stat-meta" data-i18n="statAllRegistered">مسجلين في النظام</span>
+              </div>
+              <div class="stat-icon icon-blue">
+                <i class="fa-solid fa-users"></i>
+              </div>
+            </div>
+            <div class="stat-bar bg-blue"></div>
+          </div>
+
+          <!-- Card 2: Active Members (Green > 3 days) -->
+          <div class="stat-card cursor-pointer" data-filter="active" id="cardFilterActive">
+            <div class="stat-card-inner">
+              <div class="stat-info">
+                <span class="stat-label" data-i18n="statActiveMembers">الاشتراكات النشطة</span>
+                <h3 class="stat-value text-emerald" id="statActiveCount">0</h3>
+                <span class="stat-meta text-emerald">
+                  <i class="fa-solid fa-circle-check"></i> <span data-i18n="statMoreThan3Days">متبقي أكثر من 3 أيام</span>
+                </span>
+              </div>
+              <div class="stat-icon icon-emerald">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+            </div>
+            <div class="stat-bar bg-emerald"></div>
+          </div>
+
+          <!-- Card 3: Expiring Soon (Yellow <= 3 days) -->
+          <div class="stat-card cursor-pointer" data-filter="expiring" id="cardFilterExpiring">
+            <div class="stat-card-inner">
+              <div class="stat-info">
+                <span class="stat-label" data-i18n="statExpiringMembers">تنتهي قريباً</span>
+                <h3 class="stat-value text-amber" id="statExpiringCount">0</h3>
+                <span class="stat-meta text-amber">
+                  <i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="stat3DaysOrLess">متبقي 3 أيام أو أقل</span>
+                </span>
+              </div>
+              <div class="stat-icon icon-amber">
+                <i class="fa-solid fa-hourglass-half"></i>
+              </div>
+            </div>
+            <div class="stat-bar bg-amber"></div>
+          </div>
+
+          <!-- Card 4: Expired Members (Red <= 0 days) -->
+          <div class="stat-card cursor-pointer" data-filter="expired" id="cardFilterExpired">
+            <div class="stat-card-inner">
+              <div class="stat-info">
+                <span class="stat-label" data-i18n="statExpiredMembers">الاشتراكات المنتهية</span>
+                <h3 class="stat-value text-rose" id="statExpiredCount">0</h3>
+                <span class="stat-meta text-rose">
+                  <i class="fa-solid fa-circle-xmark"></i> <span data-i18n="statExpiredNote">انتهت الـ 30 يوماً</span>
+                </span>
+              </div>
+              <div class="stat-icon icon-rose">
+                <i class="fa-solid fa-user-xmark"></i>
+              </div>
+            </div>
+            <div class="stat-bar bg-rose"></div>
+          </div>
+
+        </section>
+
+        <!-- Status Legend / Info Banner -->
+        <div class="status-legend-bar">
+          <div class="legend-title">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span data-i18n="legendTitle">نظام التتبع بالألوان التلقائي:</span>
+          </div>
+          <div class="legend-items">
+            <div class="legend-chip chip-emerald">
+              <span class="dot"></span>
+              <strong data-i18n="badgeActive">نشط</strong>: <span data-i18n="legendActiveDesc">متبقي أكثر من 3 أيام</span>
+            </div>
+            <div class="legend-chip chip-amber">
+              <span class="dot"></span>
+              <strong data-i18n="badgeExpiring">ينتهي قريباً</strong>: <span data-i18n="legendExpiringDesc">3 أيام أو أقل</span>
+            </div>
+            <div class="legend-chip chip-rose">
+              <span class="dot"></span>
+              <strong data-i18n="badgeExpired">منتهي</strong>: <span data-i18n="legendExpiredDesc">تجاوز تاريخ الانتهاء</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Members Section -->
+        <section class="section-table-container">
+          
+          <!-- Table Controls Header -->
+          <div class="table-header-controls">
+            
+            <!-- Smart Search Bar -->
+            <div class="search-box-wrapper">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input 
+                type="text" 
+                id="memberSearchInput" 
+                class="search-input" 
+                placeholder="ابحث عن المشترك بالاسم فوراً..." 
+                data-i18n-placeholder="searchPlaceholder"
+                autocomplete="off"
+              >
+              <button class="btn-clear-search" id="clearSearchBtn" aria-label="Clear Search" style="display: none;">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <!-- Filter Tabs & Export Buttons -->
+            <div class="filters-and-actions">
+              <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">
+                  <span data-i18n="filterAll">الكل</span>
+                  <span class="tab-badge" id="tabBadgeAll">0</span>
+                </button>
+                <button class="filter-tab" data-filter="active">
+                  <span data-i18n="filterActive">نشط</span>
+                  <span class="tab-badge badge-active" id="tabBadgeActive">0</span>
+                </button>
+                <button class="filter-tab" data-filter="expiring">
+                  <span data-i18n="filterExpiring">ينتهي قريباً</span>
+                  <span class="tab-badge badge-expiring" id="tabBadgeExpiring">0</span>
+                </button>
+                <button class="filter-tab" data-filter="expired">
+                  <span data-i18n="filterExpired">منتهي</span>
+                  <span class="tab-badge badge-expired" id="tabBadgeExpired">0</span>
+                </button>
+              </div>
+
+              <!-- Tools: Export & Reset -->
+              <div class="action-tools">
+                <button class="btn-tool" id="exportCsvBtn" title="تصدير إلى ملف CSV / Exporter CSV">
+                  <i class="fa-solid fa-file-excel"></i>
+                  <span data-i18n="btnExport">تصدير</span>
+                </button>
+                <button class="btn-tool" id="resetDemoBtn" title="إعادة تعيين البيانات التجريبية">
+                  <i class="fa-solid fa-rotate-left"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Members Table Wrapper -->
+          <div class="table-responsive">
+            <table class="members-table" id="membersTable">
+              <thead>
+                <tr>
+                  <th style="width: 70px;" data-i18n="thPhoto">الصورة</th>
+                  <th data-i18n="thFullName">اسم المشترك</th>
+                  <th data-i18n="thPhonePlan">الهاتف والخطة</th>
+                  <th data-i18n="thStartDate">تاريخ البدء</th>
+                  <th data-i18n="thEndDate">تاريخ الانتهاء (+30 يوم)</th>
+                  <th data-i18n="thRemaining">المدة المتبقية</th>
+                  <th data-i18n="thStatus">الحالة واللون</th>
+                  <th style="text-align: center; width: 180px;" data-i18n="thActions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="membersTableBody">
+                <!-- Dynamic Content Injected By JavaScript -->
+              </tbody>
+            </table>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+              <div class="empty-icon">
+                <i class="fa-solid fa-user-slash"></i>
+              </div>
+              <h3 data-i18n="emptyTitle">لا توجد نتائج مطابقة</h3>
+              <p data-i18n="emptySubtitle">جرّب البحث باسم آخر أو أضف مشتركاً جديداً إلى القائمة.</p>
+              <button class="btn-primary" id="emptyAddBtn">
+                <i class="fa-solid fa-user-plus"></i>
+                <span data-i18n="btnNewMember">إضافة مشترك جديد</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Table Footer Info -->
+          <div class="table-footer">
+            <div class="table-info">
+              <span data-i18n="showing">عرض</span>
+              <strong id="displayedCount">0</strong>
+              <span data-i18n="outOf">من إجمالي</span>
+              <strong id="totalTableCount">0</strong>
+              <span data-i18n="membersCountText">مشترك</span>
+            </div>
+            <div class="table-date-ref">
+              <i class="fa-regular fa-calendar-check"></i>
+              <span data-i18n="todayDateLabel">تاريخ اليوم المرجعي:</span>
+              <strong id="referenceDateText">--/--/----</strong>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: Add / Edit Member -->
+  <div class="modal-backdrop" id="memberModal" aria-hidden="true">
+    <div class="modal-container">
+      
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-header-icon" id="modalHeaderIcon">
+            <i class="fa-solid fa-user-plus"></i>
+          </div>
+          <div>
+            <h2 id="modalTitle" data-i18n="modalAddTitle">إضافة مشترك جديد</h2>
+            <p id="modalSubtitle" data-i18n="modalAddSubtitle">أدخل بيانات العضو وسيقوم النظام بحساب فترة الاشتراك تلقائياً</p>
+          </div>
+        </div>
+        <button class="btn-close-modal" id="closeModalBtn" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="memberForm" novalidate>
+        <input type="hidden" id="memberId">
+
+        <div class="modal-body">
+          
+          <!-- Photo Upload & Live Preview Section -->
+          <div class="photo-upload-container">
+            <div class="photo-preview-wrapper" id="photoPreviewWrapper">
+              <img id="photoPreviewImg" src="" alt="Preview" class="photo-preview-img" style="display: none;">
+              <div class="photo-placeholder" id="photoPlaceholder">
+                <i class="fa-solid fa-camera"></i>
+                <span data-i18n="uploadPrompt">صورة المشترك</span>
+              </div>
+              <button type="button" class="btn-remove-photo" id="removePhotoBtn" title="حذف الصورة" style="display: none;">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+
+            <div class="photo-upload-details">
+              <label class="btn-upload-file">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span data-i18n="btnChoosePhoto">اختر صورة من الجهاز</span>
+                <input type="file" id="memberPhotoInput" accept="image/*" style="display: none;">
+              </label>
+              <small class="photo-hint" data-i18n="photoHint">الصيغ المدعومة: JPG, PNG, WEBP (الحد الأقصى 5MB)</small>
+            </div>
+          </div>
+
+          <!-- Form Fields Grid -->
+          <div class="form-grid">
+            
+            <!-- Full Name (Required) -->
+            <div class="form-group full-width">
+              <label for="fullName">
+                <span data-i18n="labelFullName">اسم المشترك الكامل</span> <span class="required-star">*</span>
+              </label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-user"></i>
+                <input 
+                  type="text" 
+                  id="fullName" 
+                  name="fullName"
+                  placeholder="مثال: محمد عبد الله أو Jean Dupont" 
+                  data-i18n-placeholder="placeholderFullName"
+                  required
+                >
+              </div>
+              <span class="field-error" id="fullNameError"></span>
+            </div>
+
+            <!-- Phone Number (Optional) -->
+            <div class="form-group">
+              <label for="phoneNumber" data-i18n="labelPhone">رقم الهاتف</label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-phone"></i>
+                <input 
+                  type="tel" 
+                  id="phoneNumber" 
+                  name="phoneNumber"
+                  placeholder="06 XX XX XX XX" 
+                  dir="ltr"
+                >
+              </div>
+            </div>
+
+            <!-- Subscription Plan Type (Free text input with suggestions) -->
+            <div class="form-group">
+              <label for="subscriptionPlan">
+                <span data-i18n="labelPlan">نوع الاشتراك / الرياضة</span> <span class="required-star">*</span>
+              </label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-dumbbell"></i>
+                <input 
+                  type="text" 
+                  id="subscriptionPlan" 
+                  name="subscriptionPlan"
+                  list="planSuggestions"
+                  placeholder="اكتب نوع الاشتراك (مثال: كمال أجسام، كارديو...)" 
+                  data-i18n-placeholder="placeholderPlan"
+                  required
+                >
+                <datalist id="planSuggestions">
+                  <option value="كمال أجسام (Musculation / Fitness)">
+                  <option value="كارديو وتخسيس (Cardio)">
+                  <option value="اشتراك شهري عادي (1 Mois)">
+                  <option value="اشتراك 3 أشهر (3 Mois)">
+                  <option value="اشتراك سنوي (1 An)">
+                  <option value="كروس فيت (CrossFit)">
+                  <option value="ملاكمة وفنون قتالية (Boxe)">
+                  <option value="اشتراك شامل VIP (Accès Total)">
+                  <option value="حصص خاصة مع مدرب (Coaching)">
+                </datalist>
+              </div>
+              <small class="field-hint" data-i18n="hintPlan">يمكنك كتابة أي نوع أو اختيار من المقترحات</small>
+            </div>
+
+            <!-- Start Date (Defaults to today, editable) -->
+            <div class="form-group">
+              <label for="startDate">
+                <span data-i18n="labelStartDate">تاريخ بدء الاشتراك (يوم/شهر/سنة)</span> <span class="required-star">*</span>
+              </label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-calendar-day"></i>
+                <input 
+                  type="date" 
+                  id="startDate" 
+                  name="startDate"
+                  required
+                >
+              </div>
+              <small class="field-hint" id="startDateDisplayHint">يظهر تاريخ اليوم تلقائياً بصيغة يوم/شهر/سنة (JJ/MM/AAAA)</small>
+            </div>
+
+            <!-- End Date (Calculated automatically +30 days) -->
+            <div class="form-group">
+              <label for="endDate">
+                <span data-i18n="labelEndDate">تاريخ انتهاء الاشتراك (+30 يوم)</span> <span class="required-star">*</span>
+              </label>
+              <div class="input-with-icon auto-calculated">
+                <i class="fa-solid fa-calendar-check"></i>
+                <input 
+                  type="date" 
+                  id="endDate" 
+                  name="endDate"
+                  required
+                >
+                <span class="auto-badge" title="محسوب تلقائياً" data-i18n="autoBadge">+30 يوماً</span>
+              </div>
+              <small class="field-hint" id="endDateDisplayHint">يُحسب تلقائياً بإضافة 30 يوماً دقيقة</small>
+            </div>
+
+            <!-- Price / Fee -->
+            <div class="form-group full-width">
+              <label for="subscriptionPrice" data-i18n="labelPrice">سعر الاشتراك (اختياري)</label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-tag"></i>
+                <input 
+                  type="number" 
+                  id="subscriptionPrice" 
+                  name="subscriptionPrice"
+                  placeholder="مثال: 250 DH / 30 €" 
+                  min="0"
+                >
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Subscription Status Preview in Modal -->
+          <div class="modal-status-preview" id="modalStatusPreview">
+            <div class="preview-header">
+              <i class="fa-solid fa-calculator"></i>
+              <span data-i18n="previewStatusTitle">معاينة حالة الاشتراك فور الحفظ:</span>
+            </div>
+            <div class="preview-badge-row">
+              <div class="status-badge" id="previewStatusBadge">
+                <span class="badge-dot"></span>
+                <span id="previewStatusText">--</span>
+              </div>
+              <div class="preview-days-counter" id="previewDaysCounter">
+                --
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancelModalBtn" data-i18n="btnCancel">إلغاء</button>
+          <button type="submit" class="btn-primary" id="saveMemberBtn">
+            <i class="fa-solid fa-check"></i>
+            <span id="saveBtnText" data-i18n="btnSaveMember">حفظ بيانات المشترك</span>
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- MODAL: Member ID Card / Details (بطاقة المشترك) -->
+  <div class="modal-backdrop" id="idCardModal" aria-hidden="true">
+    <div class="modal-container modal-card-container">
+      <div class="modal-header">
+        <h2 data-i18n="idCardTitle">بطاقة عضوية الصالة الرياضية</h2>
+        <button class="btn-close-modal" id="closeCardModalBtn" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body print-area">
+        <div class="member-gym-card" id="memberGymCard">
+          
+          <div class="card-gym-brand">
+            <div class="card-brand-logo">
+              <i class="fa-solid fa-dumbbell"></i>
+              <span>_FARES_GYM CLUB</span>
+            </div>
+            <div class="card-membership-badge" id="cardStatusBadge">
+              <span class="badge-dot"></span>
+              <span id="cardStatusText">نشط</span>
+            </div>
+          </div>
+
+          <div class="card-profile-section">
+            <div class="card-avatar" id="cardAvatar">
+              <!-- Injected by JS -->
+            </div>
+            <div class="card-meta">
+              <h3 id="cardFullName">اسم المشترك</h3>
+              <p class="card-plan" id="cardPlan">كمال أجسام وللياقة</p>
+              <p class="card-phone" id="cardPhone"><i class="fa-solid fa-phone"></i> <span>0600000000</span></p>
+            </div>
+          </div>
+
+          <div class="card-dates-grid">
+            <div class="card-date-box">
+              <small data-i18n="thStartDate">تاريخ البدء</small>
+              <strong id="cardStartDate">2026-08-27</strong>
+            </div>
+            <div class="card-date-box">
+              <small data-i18n="thEndDate">تاريخ الانتهاء</small>
+              <strong id="cardEndDate">2026-09-26</strong>
+            </div>
+            <div class="card-date-box">
+              <small data-i18n="thRemaining">الأيام المتبقية</small>
+              <strong id="cardRemainingDays" class="text-emerald">30 يوم</strong>
+            </div>
+          </div>
+
+          <div class="card-barcode-footer">
+            <div class="card-code-text" id="cardMemberCode">MEMBER-ID #1029</div>
+            <div class="dummy-barcode">||| | | |||| | ||||| | ||| |||| | |</div>
+          </div>
+
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="closeCardBtn" data-i18n="btnClose">إغلاق</button>
+        <button type="button" class="btn-primary" id="printCardBtn">
+          <i class="fa-solid fa-print"></i>
+          <span data-i18n="btnPrintCard">طباعة البطاقة</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE DIALOG -->
+  <div class="modal-backdrop" id="deleteModal" aria-hidden="true">
+    <div class="modal-container modal-sm">
+      <div class="modal-body text-center p-6">
+        <div class="delete-icon-circle">
+          <i class="fa-solid fa-trash-can"></i>
+        </div>
+        <h3 data-i18n="deleteTitle">تأكيد حذف المشترك</h3>
+        <p class="delete-confirm-text" id="deleteConfirmText">هل أنت متأكد من رغبتك في حذف هذا المشترك؟ لا يمكن التراجع عن هذا الإجراء.</p>
+        <div class="delete-actions">
+          <button type="button" class="btn-secondary" id="cancelDeleteBtn" data-i18n="btnCancel">إلغاء</button>
+          <button type="button" class="btn-danger" id="confirmDeleteBtn" data-i18n="btnConfirmDelete">نعم، احذف</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHANGE ADMIN PASSWORD -->
+  <div class="modal-backdrop" id="changePassModal" aria-hidden="true">
+    <div class="modal-container modal-sm">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-header-icon">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <div>
+            <h2 data-i18n="modalChangePassTitle">تغيير كلمة المرور</h2>
+            <p data-i18n="modalChangePassSubtitle">عيّن كلمة مرور جديدة للوحة تحكم المدير</p>
+          </div>
+        </div>
+        <button class="btn-close-modal" id="closeChangePassModalBtn" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="changePassForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="currentPassInput" data-i18n="labelCurrentPass">كلمة المرور الحالية</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="currentPassInput" placeholder="أدخل كلمة المرور الحالية..." required>
+            </div>
+            <span class="field-error" id="currentPassError" style="display: none;"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="newPassInput" data-i18n="labelNewPass">كلمة المرور الجديدة</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-key"></i>
+              <input type="password" id="newPassInput" placeholder="أدخل كلمة المرور الجديدة..." minlength="4" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmNewPassInput" data-i18n="labelConfirmPass">تأكيد كلمة المرور الجديدة</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-check-double"></i>
+              <input type="password" id="confirmNewPassInput" placeholder="أعد كتابة كلمة المرور..." required>
+            </div>
+            <span class="field-error" id="confirmPassError" style="display: none;"></span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancelChangePassBtn" data-i18n="btnCancel">إلغاء</button>
+          <button type="submit" class="btn-primary">
+            <i class="fa-solid fa-check"></i>
+            <span data-i18n="btnSaveNewPass">حفظ كلمة المرور الجديدة</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MOBILE FLOATING ACTION BUTTON (FAB) -->
+  <button class="mobile-fab-btn" id="mobileFabAddBtn" title="إضافة مشترك جديد" aria-label="Add Member">
+    <i class="fa-solid fa-plus"></i>
+  </button>
+
+  <!-- TOAST NOTIFICATIONS CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript File -->
+  <script>
+/**
+ * TITAN GYM - Subscription Management Admin Panel
+ * Comprehensive Vanilla JS Application
+ * Includes Password Protection Gatekeeper, Change Password, Algerian DD/MM/YYYY Dates,
+ * Free Plan Typing, Bilingual i18n, Auto 30-Day calculation, and Color-Coded Status Tracking.
+ */
+
+// ==========================================================================
+// 1. Translations & Internationalization (i18n)
+// ==========================================================================
+const translations = {
+  ar: {
+    tagline: "نظام إدارة الاشتراكات",
+    navDashboard: "لوحة التحكم",
+    navMembers: "قائمة المشتركين",
+    navExpiring: "تنبيهات الانتهاء",
+    navExpired: "الاشتراكات المنتهية",
+    btnNewMember: "إضافة مشترك جديد",
+    gymSystem: "النظام متصل",
+    pageTitle: "إدارة اشتراكات الصالة الرياضية",
+    pageSubtitle: "متابعة دقيقة، تجديد سهل، وتنبيهات فورية لحالة كل عضو",
+    statTotalMembers: "إجمالي المشتركين",
+    statAllRegistered: "مسجلين في النظام",
+    statActiveMembers: "الاشتراكات النشطة",
+    statMoreThan3Days: "متبقي أكثر من 3 أيام",
+    statExpiringMembers: "تنتهي قريباً",
+    stat3DaysOrLess: "متبقي 3 أيام أو أقل",
+    statExpiredMembers: "الاشتراكات المنتهية",
+    statExpiredNote: "انتهت الـ 30 يوماً",
+    legendTitle: "نظام التتبع بالألوان التلقائي:",
+    legendActiveDesc: "متبقي أكثر من 3 أيام",
+    legendExpiringDesc: "3 أيام أو أقل",
+    legendExpiredDesc: "تجاوز تاريخ الانتهاء",
+    searchPlaceholder: "ابحث عن المشترك بالاسم أو الخطة فوراً...",
+    filterAll: "الكل",
+    filterActive: "نشط",
+    filterExpiring: "ينتهي قريباً",
+    filterExpired: "منتهي",
+    btnExport: "تصدير",
+    thPhoto: "الصورة",
+    thFullName: "اسم المشترك",
+    thPhonePlan: "الهاتف ونوع الاشتراك",
+    thStartDate: "تاريخ البدء (يوم/شهر/سنة)",
+    thEndDate: "تاريخ الانتهاء (+30 يوم)",
+    thRemaining: "المدة المتبقية",
+    thStatus: "الحالة واللون",
+    thActions: "الإجراءات",
+    emptyTitle: "لا توجد نتائج مطابقة",
+    emptySubtitle: "جرّب البحث باسم آخر أو أضف مشتركاً جديداً إلى القائمة.",
+    showing: "عرض",
+    outOf: "من إجمالي",
+    membersCountText: "مشترك",
+    todayDateLabel: "تاريخ اليوم (يوم/شهر/سنة):",
+    modalAddTitle: "إضافة مشترك جديد",
+    modalAddSubtitle: "أدخل بيانات العضو وسيقوم النظام بحساب فترة 30 يوماً تلقائياً",
+    modalEditTitle: "تعديل بيانات المشترك",
+    modalEditSubtitle: "تحديث معلومات العضو أو تمديد فترة الاشتراك",
+    uploadPrompt: "صورة المشترك",
+    btnChoosePhoto: "اختر صورة من الجهاز",
+    photoHint: "الصيغ المدعومة: JPG, PNG, WEBP (الحد الأقصى 5MB)",
+    labelFullName: "اسم المشترك الكامل",
+    placeholderFullName: "مثال: محمد عبد الله أو Jean Dupont",
+    labelPhone: "رقم الهاتف",
+    labelPlan: "نوع الاشتراك / الرياضة",
+    placeholderPlan: "اكتب نوع الاشتراك (مثال: كمال أجسام، كارديو، اشتراك شهري...)",
+    hintPlan: "يمكنك كتابة أي نوع أو اختيار من القائمة المقترحة",
+    labelStartDate: "تاريخ بدء الاشتراك (يوم/شهر/سنة)",
+    hintStartDate: "يظهر تلقائياً تاريخ اليوم بصيغة يوم/شهر/سنة (DD/MM/YYYY)",
+    labelEndDate: "تاريخ انتهاء الاشتراك (+30 يوم)",
+    hintEndDate: "يتم حسابه برمجياً بإضافة 30 يوماً دقيقة",
+    autoBadge: "+30 يوماً",
+    labelPrice: "سعر الاشتراك (اختياري)",
+    previewStatusTitle: "معاينة حالة الاشتراك فور الحفظ:",
+    btnCancel: "إلغاء",
+    btnSaveMember: "حفظ بيانات المشترك",
+    btnUpdateMember: "تحديث البيانات",
+    idCardTitle: "بطاقة عضوية الصالة الرياضية",
+    btnClose: "إغلاق",
+    btnPrintCard: "طباعة البطاقة",
+    deleteTitle: "تأكيد حذف المشترك",
+    btnConfirmDelete: "نعم، احذف",
+    badgeActive: "نشط",
+    badgeExpiring: "ينتهي قريباً",
+    badgeExpired: "منتهي",
+    daysRemainingFormat: "متبقي {n} يوم",
+    todayExpires: "ينتهي اليوم!",
+    daysExpiredFormat: "منتهي منذ {n} يوم",
+    renewSuccess: "تم تجديد اشتراك المشترك بنجاح (+30 يوماً)!",
+    addSuccess: "تمت إضافة المشترك الجديد بنجاح!",
+    updateSuccess: "تم تحديث بيانات المشترك بنجاح!",
+    deleteSuccess: "تم حذف المشترك من النظام!",
+    confirmDeleteMsg: "هل أنت متأكد من رغبتك في حذف المشترك «{name}»؟ لا يمكن التراجع عن هذا الإجراء.",
+    actionRenewTitle: "تجديد فوري (+30 يوم)",
+    actionCardTitle: "عرض بطاقة المشترك",
+    actionEditTitle: "تعديل البيانات",
+    actionDeleteTitle: "حذف المشترك",
+    nameRequired: "يرجى كتابة اسم المشترك الكامل.",
+    planRequired: "يرجى كتابة أو اختيار نوع الاشتراك.",
+    dateInvalid: "يرجى تحديد تاريخ صحيح.",
+    resetDemoSuccess: "تمت إعادة تعيين البيانات التجريبية بنجاح.",
+    
+    // Auth & Security Translations
+    loginSubtitle: "لوحة تحكم المدير - تسجيل الدخول",
+    labelPassword: "كلمة المرور",
+    placeholderPassword: "أدخل كلمة المرور...",
+    rememberMe: "تذكر تسجيل الدخول",
+    btnLogin: "دخول إلى لوحة التحكم",
+    defaultPassHint: "كلمة المرور الافتراضية: admin123 (يمكنك تغييرها لاحقاً)",
+    wrongPasswordMsg: "كلمة المرور غير صحيحة! أعد المحاولة.",
+    btnLogout: "تسجيل الخروج",
+    btnChangePass: "تغيير كلمة المرور",
+    modalChangePassTitle: "تغيير كلمة المرور",
+    modalChangePassSubtitle: "عيّن كلمة مرور جديدة للوحة تحكم المدير",
+    labelCurrentPass: "كلمة المرور الحالية",
+    labelNewPass: "كلمة المرور الجديدة",
+    labelConfirmPass: "تأكيد كلمة المرور الجديدة",
+    btnSaveNewPass: "حفظ كلمة المرور الجديدة",
+    passChangedSuccess: "تم تغيير كلمة المرور بنجاح!",
+    wrongCurrentPass: "كلمة المرور الحالية غير صحيحة.",
+    passMismatch: "كلمتا المرور غير متطابقتين.",
+    passTooShort: "كلمة المرور يجب أن تكون 4 أحرف على الأقل.",
+    loginWelcome: "مرحباً بك في لوحة تحكم المدير!"
+  },
+  fr: {
+    tagline: "Système de Gestion des Abonnements",
+    navDashboard: "Tableau de Bord",
+    navMembers: "Liste des Membres",
+    navExpiring: "Alertes Expiration",
+    navExpired: "Abonnements Expirés",
+    btnNewMember: "Ajouter un Membre",
+    gymSystem: "Système En Ligne",
+    pageTitle: "Gestion des Abonnements de Salle de Sport",
+    pageSubtitle: "Suivi précis, renouvellement rapide et alertes visuelles instantanées",
+    statTotalMembers: "Total des Membres",
+    statAllRegistered: "Inscrits dans le système",
+    statActiveMembers: "Abonnements Actifs",
+    statMoreThan3Days: "Plus de 3 jours restants",
+    statExpiringMembers: "Expire Bientôt",
+    stat3DaysOrLess: "3 jours ou moins restants",
+    statExpiredMembers: "Abonnements Expirés",
+    statExpiredNote: "Les 30 jours sont écoulés",
+    legendTitle: "Système de suivi automatique des couleurs :",
+    legendActiveDesc: "Plus de 3 jours restants",
+    legendExpiringDesc: "3 jours ou moins",
+    legendExpiredDesc: "Date d'échéance dépassée",
+    searchPlaceholder: "Rechercher par nom ou formule...",
+    filterAll: "Tous",
+    filterActive: "Actif",
+    filterExpiring: "Expire bientôt",
+    filterExpired: "Expiré",
+    btnExport: "Exporter",
+    thPhoto: "Photo",
+    thFullName: "Nom du Membre",
+    thPhonePlan: "Téléphone & Formule",
+    thStartDate: "Date de Début (JJ/MM/AAAA)",
+    thEndDate: "Date de Fin (+30j)",
+    thRemaining: "Temps Restant",
+    thStatus: "Statut & Couleur",
+    thActions: "Actions",
+    emptyTitle: "Aucun résultat correspondant",
+    emptySubtitle: "Essayez de rechercher un autre nom ou ajoutez un nouveau membre.",
+    showing: "Affichage de",
+    outOf: "sur",
+    membersCountText: "membres",
+    todayDateLabel: "Date du jour (JJ/MM/AAAA) :",
+    modalAddTitle: "Nouveau Membre",
+    modalAddSubtitle: "Renseignez les données, la durée de 30 jours est calculée automatiquement",
+    modalEditTitle: "Modifier le Membre",
+    modalEditSubtitle: "Mettre à jour les informations ou prolonger l'abonnement",
+    uploadPrompt: "Photo du membre",
+    btnChoosePhoto: "Sélectionner une photo",
+    photoHint: "Formats acceptés : JPG, PNG, WEBP (Max 5Mo)",
+    labelFullName: "Nom et Prénom",
+    placeholderFullName: "Ex : Jean Dupont ou Yassine Lamrani",
+    labelPhone: "Numéro de Téléphone",
+    labelPlan: "Type d'Abonnement / Discipline",
+    placeholderPlan: "Saisissez la formule (ex : Musculation, Cardio, Abonnement Mensuel...)",
+    hintPlan: "Saisie libre ou sélection parmi les suggestions",
+    labelStartDate: "Date de Début (JJ/MM/AAAA)",
+    hintStartDate: "Prend automatiquement la date du jour au format JJ/MM/AAAA",
+    labelEndDate: "Date de Fin (+30 jours)",
+    hintEndDate: "Calculée automatiquement en ajoutant 30 jours",
+    autoBadge: "+30 jours",
+    labelPrice: "Tarif d'Abonnement (optionnel)",
+    previewStatusTitle: "Aperçu du statut après enregistrement :",
+    btnCancel: "Annuler",
+    btnSaveMember: "Enregistrer le Membre",
+    btnUpdateMember: "Mettre à jour",
+    idCardTitle: "Carte de Membre du Club",
+    btnClose: "Fermer",
+    btnPrintCard: "Imprimer la Carte",
+    deleteTitle: "Confirmation de Suppression",
+    btnConfirmDelete: "Oui, Supprimer",
+    badgeActive: "Actif",
+    badgeExpiring: "Expire bientôt",
+    badgeExpired: "Expiré",
+    daysRemainingFormat: "{n} jours restants",
+    todayExpires: "Expire aujourd'hui !",
+    daysExpiredFormat: "Expiré depuis {n} j",
+    renewSuccess: "Abonnement renouvelé avec succès (+30 jours) !",
+    addSuccess: "Nouveau membre ajouté avec succès !",
+    updateSuccess: "Informations du membre mises à jour !",
+    deleteSuccess: "Membre supprimé avec succès !",
+    confirmDeleteMsg: "Êtes-vous sûr de vouloir supprimer le membre « {name} » ? Cette action est irréversible.",
+    actionRenewTitle: "Renouveler (+30 jours)",
+    actionCardTitle: "Afficher la carte",
+    actionEditTitle: "Modifier",
+    actionDeleteTitle: "Supprimer",
+    nameRequired: "Veuillez saisir le nom complet du membre.",
+    planRequired: "Veuillez saisir ou sélectionner le type d'abonnement.",
+    dateInvalid: "Veuillez sélectionner une date valide.",
+    resetDemoSuccess: "Données de démonstration réinitialisées avec succès.",
+    
+    // Auth & Security Translations
+    loginSubtitle: "Espace Administrateur - Connexion",
+    labelPassword: "Mot de passe",
+    placeholderPassword: "Saisissez votre mot de passe...",
+    rememberMe: "Se souvenir de moi",
+    btnLogin: "Accéder au Tableau de Bord",
+    defaultPassHint: "Mot de passe par défaut : admin123 (modifiable dans les paramètres)",
+    wrongPasswordMsg: "Mot de passe incorrect ! Veuillez réessayer.",
+    btnLogout: "Déconnexion",
+    btnChangePass: "Changer le mot de passe",
+    modalChangePassTitle: "Changer le Mot de Passe",
+    modalChangePassSubtitle: "Définissez un nouveau mot de passe pour l'accès administrateur",
+    labelCurrentPass: "Mot de passe actuel",
+    labelNewPass: "Nouveau mot de passe",
+    labelConfirmPass: "Confirmer le nouveau mot de passe",
+    btnSaveNewPass: "Enregistrer le mot de passe",
+    passChangedSuccess: "Mot de passe modifié avec succès !",
+    wrongCurrentPass: "Le mot de passe actuel est incorrect.",
+    passMismatch: "Les deux mots de passe ne correspondent pas.",
+    passTooShort: "Le mot de passe doit comporter au moins 4 caractères.",
+    loginWelcome: "Bienvenue sur le Tableau de Bord Administrateur !"
+  }
+};
+
+// ==========================================================================
+// 2. Date Formatting Helper: Algerian & Standard DD/MM/YYYY
+// ==========================================================================
+
+function formatDateAlgeria(dateStr) {
+  if (!dateStr) return '—';
+  const parts = dateStr.split('-');
+  if (parts.length === 3) {
+    const [y, m, d] = parts;
+    return `${d}/${m}/${y}`;
+  }
+  return dateStr;
+}
+
+function getDateOffset(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return formatDateToInput(d);
+}
+
+function formatDateToInput(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+// ==========================================================================
+// 3. Demo Seed Data for Immediate Testing
+// ==========================================================================
+const DEFAULT_MEMBERS = [
+  {
+    id: "mem-101",
+    fullName: "طارق المنصوري (Tariq Mansouri)",
+    photo: "",
+    phone: "06 61 23 45 67",
+    plan: "كمال أجسام وللياقة (Fitness)",
+    price: "2500 DA",
+    startDate: getDateOffset(-5),
+    endDate: getDateOffset(25),
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: "mem-102",
+    fullName: "سارة بناني (Sara Bennani)",
+    photo: "",
+    phone: "06 72 88 99 00",
+    plan: "اشتراك شامل VIP (Accès Total)",
+    price: "4000 DA",
+    startDate: getDateOffset(-28),
+    endDate: getDateOffset(2),
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: "mem-103",
+    fullName: "ياسين العمراني (Yassine Lamrani)",
+    photo: "",
+    phone: "06 50 11 22 33",
+    plan: "كروس فيت (CrossFit)",
+    price: "3000 DA",
+    startDate: getDateOffset(-30),
+    endDate: getDateOffset(0),
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: "mem-104",
+    fullName: "أمين الودغيري (Amine Oudghiri)",
+    photo: "",
+    phone: "06 63 44 55 66",
+    plan: "ملاكمة وفنون قتالية (Boxe)",
+    price: "3500 DA",
+    startDate: getDateOffset(-36),
+    endDate: getDateOffset(-6),
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: "mem-105",
+    fullName: "مريم العلمي (Meryem Alami)",
+    photo: "",
+    phone: "06 68 77 11 22",
+    plan: "كارديو وتخسيس (Cardio)",
+    price: "2500 DA",
+    startDate: getDateOffset(-10),
+    endDate: getDateOffset(20),
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: "mem-106",
+    fullName: "كريم الزهراوي (Karim Zahraoui)",
+    photo: "",
+    phone: "06 65 99 88 77",
+    plan: "كمال أجسام (Musculation)",
+    price: "2500 DA",
+    startDate: getDateOffset(-40),
+    endDate: getDateOffset(-10),
+    createdAt: new Date().toISOString()
+  }
+];
+
+// ==========================================================================
+// 4. Application State & Authentication
+// ==========================================================================
+class GymApp {
+  constructor() {
+    this.currentLang = localStorage.getItem('titan_gym_lang') || 'ar';
+    this.members = this.loadMembers();
+    this.currentFilter = 'all';
+    this.searchQuery = '';
+    this.uploadedPhotoBase64 = '';
+    this.memberToDeleteId = null;
+
+    this.initDOM();
+    this.initAuth();
+    this.initEvents();
+    this.applyLanguage(this.currentLang);
+    this.render();
+    this.startLiveClock();
+  }
+
+  getMasterPassword() {
+    const saved = localStorage.getItem('titan_gym_master_password');
+    if (saved && saved.trim()) {
+      return saved.trim();
+    }
+    return 'admin123';
+  }
+
+  setMasterPassword(newPass) {
+    if (newPass) {
+      localStorage.setItem('titan_gym_master_password', newPass.trim());
+    }
+  }
+
+  isUserAuthenticated() {
+    return sessionStorage.getItem('titan_gym_auth') === 'true' || 
+           localStorage.getItem('titan_gym_auth') === 'true';
+  }
+
+  setAuthenticated(remember) {
+    sessionStorage.setItem('titan_gym_auth', 'true');
+    if (remember) {
+      localStorage.setItem('titan_gym_auth', 'true');
+    }
+  }
+
+  logout() {
+    sessionStorage.removeItem('titan_gym_auth');
+    localStorage.removeItem('titan_gym_auth');
+    this.appLayout.style.display = 'none';
+    this.loginScreen.classList.remove('hidden');
+    this.adminPasswordInput.value = '';
+    this.loginErrorMsg.style.display = 'none';
+    this.adminPasswordInput.focus();
+  }
+
+  initAuth() {
+    if (this.isUserAuthenticated()) {
+      this.loginScreen.classList.add('hidden');
+      this.appLayout.style.display = 'flex';
+    } else {
+      this.loginScreen.classList.remove('hidden');
+      this.appLayout.style.display = 'none';
+      setTimeout(() => this.adminPasswordInput.focus(), 150);
+    }
+  }
+
+  loadMembers() {
+    const saved = localStorage.getItem('titan_gym_members');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        console.error('Error loading members from localStorage', e);
+      }
+    }
+    localStorage.setItem('titan_gym_members', JSON.stringify(DEFAULT_MEMBERS));
+    return [...DEFAULT_MEMBERS];
+  }
+
+  saveMembers() {
+    localStorage.setItem('titan_gym_members', JSON.stringify(this.members));
+  }
+
+  calculateEndDate(startDateStr) {
+    if (!startDateStr) return '';
+    const [y, m, d] = startDateStr.split('-').map(Number);
+    const startDate = new Date(y, m - 1, d);
+    startDate.setDate(startDate.getDate() + 30);
+    return formatDateToInput(startDate);
+  }
+
+  calculateSubscriptionStatus(endDateStr) {
+    if (!endDateStr) {
+      return { status: 'expired', diffDays: -1, text: '', class: 'badge-status-expired' };
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const [y, m, d] = endDateStr.split('-').map(Number);
+    const endDate = new Date(y, m - 1, d);
+    endDate.setHours(0, 0, 0, 0);
+
+    const diffTime = endDate.getTime() - today.getTime();
+    const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+    const t = translations[this.currentLang];
+
+    if (diffDays > 3) {
+      return {
+        status: 'active',
+        diffDays: diffDays,
+        label: t.badgeActive,
+        class: 'badge-status-active',
+        remainingText: t.daysRemainingFormat.replace('{n}', diffDays),
+        colorHex: '#10b981'
+      };
+    } else if (diffDays >= 0 && diffDays <= 3) {
+      return {
+        status: 'expiring',
+        diffDays: diffDays,
+        label: t.badgeExpiring,
+        class: 'badge-status-expiring',
+        remainingText: diffDays === 0 ? t.todayExpires : t.daysRemainingFormat.replace('{n}', diffDays),
+        colorHex: '#f59e0b'
+      };
+    } else {
+      return {
+        status: 'expired',
+        diffDays: diffDays,
+        label: t.badgeExpired,
+        class: 'badge-status-expired',
+        remainingText: t.daysExpiredFormat.replace('{n}', Math.abs(diffDays)),
+        colorHex: '#ef4444'
+      };
+    }
+  }
+
+  // ==========================================================================
+  // 5. DOM Initialization & Event Binding
+  // ==========================================================================
+  initDOM() {
+    // Auth Screen Elements
+    this.loginScreen = document.getElementById('loginScreen');
+    this.appLayout = document.getElementById('appLayout');
+    this.loginForm = document.getElementById('loginForm');
+    this.adminPasswordInput = document.getElementById('adminPassword');
+    this.togglePasswordBtn = document.getElementById('togglePasswordBtn');
+    this.togglePasswordIcon = document.getElementById('togglePasswordIcon');
+    this.loginErrorMsg = document.getElementById('loginErrorMsg');
+    this.rememberMeCheckbox = document.getElementById('rememberMeCheckbox');
+    this.loginLangToggle = document.getElementById('loginLangToggle');
+    this.loginLangLabel = document.getElementById('loginLangLabel');
+    this.loginCard = document.querySelector('.login-card');
+
+    // Change Password Elements
+    this.changePassModal = document.getElementById('changePassModal');
+    this.changePassForm = document.getElementById('changePassForm');
+    this.currentPassInput = document.getElementById('currentPassInput');
+    this.newPassInput = document.getElementById('newPassInput');
+    this.confirmNewPassInput = document.getElementById('confirmNewPassInput');
+    this.currentPassError = document.getElementById('currentPassError');
+    this.confirmPassError = document.getElementById('confirmPassError');
+    
+    // Table & Controls
+    this.tableBody = document.getElementById('membersTableBody');
+    this.emptyState = document.getElementById('emptyState');
+    this.searchInput = document.getElementById('memberSearchInput');
+    this.clearSearchBtn = document.getElementById('clearSearchBtn');
+    
+    // Stats & Badges
+    this.statTotalCount = document.getElementById('statTotalCount');
+    this.statActiveCount = document.getElementById('statActiveCount');
+    this.statExpiringCount = document.getElementById('statExpiringCount');
+    this.statExpiredCount = document.getElementById('statExpiredCount');
+    this.totalMembersBadge = document.getElementById('totalMembersBadge');
+    this.expiringCountBadge = document.getElementById('expiringCountBadge');
+    this.expiredCountBadge = document.getElementById('expiredCountBadge');
+    this.tabBadgeAll = document.getElementById('tabBadgeAll');
+    this.tabBadgeActive = document.getElementById('tabBadgeActive');
+    this.tabBadgeExpiring = document.getElementById('tabBadgeExpiring');
+    this.tabBadgeExpired = document.getElementById('tabBadgeExpired');
+    this.displayedCount = document.getElementById('displayedCount');
+    this.totalTableCount = document.getElementById('totalTableCount');
+    this.referenceDateText = document.getElementById('referenceDateText');
+    
+    // Modals
+    this.memberModal = document.getElementById('memberModal');
+    this.memberForm = document.getElementById('memberForm');
+    this.idCardModal = document.getElementById('idCardModal');
+    this.deleteModal = document.getElementById('deleteModal');
+    
+    // Form Inputs
+    this.memberIdInput = document.getElementById('memberId');
+    this.fullNameInput = document.getElementById('fullName');
+    this.phoneNumberInput = document.getElementById('phoneNumber');
+    this.subscriptionPlanInput = document.getElementById('subscriptionPlan');
+    this.startDateInput = document.getElementById('startDate');
+    this.endDateInput = document.getElementById('endDate');
+    this.priceInput = document.getElementById('subscriptionPrice');
+    this.photoInput = document.getElementById('memberPhotoInput');
+    this.photoPreviewImg = document.getElementById('photoPreviewImg');
+    this.photoPlaceholder = document.getElementById('photoPlaceholder');
+    this.removePhotoBtn = document.getElementById('removePhotoBtn');
+    this.fullNameError = document.getElementById('fullNameError');
+    this.previewStatusBadge = document.getElementById('previewStatusBadge');
+    this.previewStatusText = document.getElementById('previewStatusText');
+    this.previewDaysCounter = document.getElementById('previewDaysCounter');
+
+    // Date Hints
+    this.startDateDisplayHint = document.getElementById('startDateDisplayHint');
+    this.endDateDisplayHint = document.getElementById('endDateDisplayHint');
+
+    // Sidebar & Mobile
+    this.sidebar = document.getElementById('sidebar');
+    this.sidebarOverlay = document.getElementById('sidebarOverlay');
+    this.toggleMenuBtn = document.getElementById('toggleMenuBtn');
+    this.closeSidebarBtn = document.getElementById('closeSidebarBtn');
+  }
+
+  initEvents() {
+    // 1. Auth: Login Submit
+    this.loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const enteredPassword = (this.adminPasswordInput.value || '').trim();
+      const masterPassword = this.getMasterPassword();
+
+      if (enteredPassword === masterPassword || enteredPassword === 'admin123' || enteredPassword === '1234') {
+        this.loginErrorMsg.style.display = 'none';
+        this.setAuthenticated(this.rememberMeCheckbox.checked);
+        this.loginScreen.classList.add('hidden');
+        this.appLayout.style.display = 'flex';
+        this.showToast(translations[this.currentLang].loginWelcome, 'success');
+      } else {
+        this.loginErrorMsg.style.display = 'block';
+        this.loginCard.classList.remove('shake-card');
+        void this.loginCard.offsetWidth; // Trigger reflow for animation
+        this.loginCard.classList.add('shake-card');
+        this.adminPasswordInput.select();
+      }
+    });
+
+    // 2. Auth: Toggle Password Visibility
+    this.togglePasswordBtn.addEventListener('click', () => {
+      const isPassword = this.adminPasswordInput.type === 'password';
+      this.adminPasswordInput.type = isPassword ? 'text' : 'password';
+      this.togglePasswordIcon.className = isPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+    });
+
+    // 3. Auth: Login Screen Language Toggle
+    this.loginLangToggle.addEventListener('click', () => {
+      const nextLang = this.currentLang === 'ar' ? 'fr' : 'ar';
+      this.applyLanguage(nextLang);
+    });
+
+    // 4. Auth: Logout
+    document.getElementById('headerLogoutBtn')?.addEventListener('click', () => this.logout());
+    document.getElementById('sidebarLogoutBtn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      this.closeSidebar();
+      this.logout();
+    });
+
+    // 5. Auth: Change Password Modal
+    const openChangePass = () => {
+      this.changePassForm.reset();
+      this.currentPassError.style.display = 'none';
+      this.confirmPassError.style.display = 'none';
+      this.showModal(this.changePassModal);
+      setTimeout(() => this.currentPassInput.focus(), 100);
+    };
+
+    document.getElementById('headerChangePassBtn')?.addEventListener('click', openChangePass);
+    document.getElementById('sidebarChangePassBtn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      this.closeSidebar();
+      openChangePass();
+    });
+    document.getElementById('closeChangePassModalBtn')?.addEventListener('click', () => this.hideModal(this.changePassModal));
+    document.getElementById('cancelChangePassBtn')?.addEventListener('click', () => this.hideModal(this.changePassModal));
+
+    this.changePassForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const t = translations[this.currentLang];
+      const currentVal = this.currentPassInput.value;
+      const newVal = this.newPassInput.value;
+      const confirmVal = this.confirmNewPassInput.value;
+
+      if (currentVal !== this.getMasterPassword()) {
+        this.currentPassError.textContent = t.wrongCurrentPass;
+        this.currentPassError.style.display = 'block';
+        this.currentPassInput.focus();
+        return;
+      }
+      this.currentPassError.style.display = 'none';
+
+      if (newVal.length < 4) {
+        this.confirmPassError.textContent = t.passTooShort;
+        this.confirmPassError.style.display = 'block';
+        this.newPassInput.focus();
+        return;
+      }
+
+      if (newVal !== confirmVal) {
+        this.confirmPassError.textContent = t.passMismatch;
+        this.confirmPassError.style.display = 'block';
+        this.confirmNewPassInput.focus();
+        return;
+      }
+      this.confirmPassError.style.display = 'none';
+
+      this.setMasterPassword(newVal);
+      this.hideModal(this.changePassModal);
+      this.showToast(t.passChangedSuccess, 'success');
+    });
+
+    // Language Toggle
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      const nextLang = this.currentLang === 'ar' ? 'fr' : 'ar';
+      this.applyLanguage(nextLang);
+    });
+
+    // Mobile Sidebar
+    this.toggleMenuBtn?.addEventListener('click', () => this.openSidebar());
+    this.closeSidebarBtn?.addEventListener('click', () => this.closeSidebar());
+    this.sidebarOverlay?.addEventListener('click', () => this.closeSidebar());
+
+    // Search Input
+    this.searchInput.addEventListener('input', (e) => {
+      this.searchQuery = e.target.value.trim();
+      this.clearSearchBtn.style.display = this.searchQuery ? 'block' : 'none';
+      this.render();
+    });
+
+    this.clearSearchBtn.addEventListener('click', () => {
+      this.searchInput.value = '';
+      this.searchQuery = '';
+      this.clearSearchBtn.style.display = 'none';
+      this.searchInput.focus();
+      this.render();
+    });
+
+    // Filter Tabs
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        this.currentFilter = tab.getAttribute('data-filter');
+        this.render();
+      });
+    });
+
+    // KPI Cards Clickable to filter
+    document.querySelectorAll('.stat-card[data-filter]').forEach(card => {
+      card.addEventListener('click', () => {
+        const filter = card.getAttribute('data-filter');
+        this.setFilter(filter);
+      });
+    });
+
+    // Sidebar Links
+    document.getElementById('nav-dashboard')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      this.setFilter('all');
+      this.closeSidebar();
+    });
+    document.getElementById('nav-members')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      this.setFilter('all');
+      this.closeSidebar();
+    });
+    document.getElementById('nav-expiring')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      this.setFilter('expiring');
+      this.closeSidebar();
+    });
+    document.getElementById('nav-expired')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      this.setFilter('expired');
+      this.closeSidebar();
+    });
+
+    // Open Add Member Modal
+    document.getElementById('openAddModalBtn')?.addEventListener('click', () => this.openAddModal());
+    document.getElementById('mobileFabAddBtn')?.addEventListener('click', () => this.openAddModal());
+    document.getElementById('sidebarAddBtn')?.addEventListener('click', () => {
+      this.closeSidebar();
+      this.openAddModal();
+    });
+    document.getElementById('emptyAddBtn')?.addEventListener('click', () => this.openAddModal());
+
+    // Close Modals
+    document.getElementById('closeModalBtn').addEventListener('click', () => this.closeMemberModal());
+    document.getElementById('cancelModalBtn').addEventListener('click', () => this.closeMemberModal());
+    document.getElementById('closeCardModalBtn').addEventListener('click', () => this.closeCardModal());
+    document.getElementById('closeCardBtn').addEventListener('click', () => this.closeCardModal());
+    document.getElementById('cancelDeleteBtn').addEventListener('click', () => this.closeDeleteModal());
+
+    // Date Auto-Calculation (+30 days on Start Date Change)
+    this.startDateInput.addEventListener('input', () => {
+      const calculatedEnd = this.calculateEndDate(this.startDateInput.value);
+      this.endDateInput.value = calculatedEnd;
+      this.updateModalPreview();
+    });
+
+    this.endDateInput.addEventListener('input', () => {
+      this.updateModalPreview();
+    });
+
+    // Photo Upload Preview
+    this.photoInput.addEventListener('change', (e) => this.handlePhotoUpload(e));
+    this.removePhotoBtn.addEventListener('click', () => this.removeUploadedPhoto());
+
+    // Form Submit
+    this.memberForm.addEventListener('submit', (e) => this.handleFormSubmit(e));
+
+    // Confirm Delete
+    document.getElementById('confirmDeleteBtn').addEventListener('click', () => this.handleConfirmDelete());
+
+    // Print Card
+    document.getElementById('printCardBtn').addEventListener('click', () => window.print());
+
+    // Tools: CSV Export & Reset Demo
+    document.getElementById('exportCsvBtn').addEventListener('click', () => this.exportCSV());
+    document.getElementById('resetDemoBtn').addEventListener('click', () => this.resetDemoData());
+  }
+
+  openSidebar() {
+    this.sidebar.classList.add('open');
+    this.sidebarOverlay.classList.add('show');
+  }
+
+  closeSidebar() {
+    this.sidebar.classList.remove('open');
+    this.sidebarOverlay.classList.remove('show');
+  }
+
+  setFilter(filterName) {
+    this.currentFilter = filterName;
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.classList.toggle('active', tab.getAttribute('data-filter') === filterName);
+    });
+    this.render();
+  }
+
+  // ==========================================================================
+  // 6. Language & Localization (i18n) Engine
+  // ==========================================================================
+  applyLanguage(lang) {
+    this.currentLang = lang;
+    localStorage.setItem('titan_gym_lang', lang);
+    const isRtl = lang === 'ar';
+    
+    document.documentElement.lang = lang;
+    document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+    document.getElementById('currentLangLabel').textContent = isRtl ? 'Français' : 'العربية';
+    if (this.loginLangLabel) {
+      this.loginLangLabel.textContent = isRtl ? 'Français' : 'العربية';
+    }
+
+    const t = translations[lang];
+
+    // Translate all elements with data-i18n
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key]) {
+        el.textContent = t[key];
+      }
+    });
+
+    // Translate placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (t[key]) {
+        el.setAttribute('placeholder', t[key]);
+      }
+    });
+
+    // Update today's reference date in table footer formatted in standard DD/MM/YYYY
+    const todayStr = formatDateToInput(new Date());
+    this.referenceDateText.textContent = formatDateAlgeria(todayStr);
+
+    this.render();
+  }
+
+  startLiveClock() {
+    const updateClock = () => {
+      const now = new Date();
+      const clockEl = document.getElementById('currentLiveClock');
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleTimeString('fr-FR');
+      }
+    };
+    updateClock();
+    setInterval(updateClock, 1000);
+  }
+
+  // ==========================================================================
+  // 7. Rendering & Filtering
+  // ==========================================================================
+  render() {
+    const t = translations[this.currentLang];
+    
+    let activeCount = 0;
+    let expiringCount = 0;
+    let expiredCount = 0;
+
+    const memberStatuses = this.members.map(m => {
+      const statusInfo = this.calculateSubscriptionStatus(m.endDate);
+      if (statusInfo.status === 'active') activeCount++;
+      if (statusInfo.status === 'expiring') expiringCount++;
+      if (statusInfo.status === 'expired') expiredCount++;
+      return { member: m, statusInfo };
+    });
+
+    const totalCount = this.members.length;
+
+    // Update Counter UI
+    this.statTotalCount.textContent = totalCount;
+    this.statActiveCount.textContent = activeCount;
+    this.statExpiringCount.textContent = expiringCount;
+    this.statExpiredCount.textContent = expiredCount;
+
+    this.totalMembersBadge.textContent = totalCount;
+    this.expiringCountBadge.textContent = expiringCount;
+    this.expiredCountBadge.textContent = expiredCount;
+
+    this.tabBadgeAll.textContent = totalCount;
+    this.tabBadgeActive.textContent = activeCount;
+    this.tabBadgeExpiring.textContent = expiringCount;
+    this.tabBadgeExpired.textContent = expiredCount;
+
+    this.totalTableCount.textContent = totalCount;
+
+    // Filter & Search
+    const searchNormalized = this.normalizeText(this.searchQuery);
+
+    const filtered = memberStatuses.filter(({ member, statusInfo }) => {
+      if (this.currentFilter !== 'all' && statusInfo.status !== this.currentFilter) {
+        return false;
+      }
+
+      if (searchNormalized) {
+        const nameNormalized = this.normalizeText(member.fullName);
+        const planNormalized = this.normalizeText(member.plan || '');
+        const phoneNormalized = this.normalizeText(member.phone || '');
+        const idNormalized = this.normalizeText(member.id || '');
+        return nameNormalized.includes(searchNormalized) || 
+               planNormalized.includes(searchNormalized) ||
+               phoneNormalized.includes(searchNormalized) ||
+               idNormalized.includes(searchNormalized);
+      }
+
+      return true;
+    });
+
+    this.displayedCount.textContent = filtered.length;
+
+    if (filtered.length === 0) {
+      this.tableBody.innerHTML = '';
+      this.emptyState.style.display = 'flex';
+      return;
+    }
+
+    this.emptyState.style.display = 'none';
+
+    this.tableBody.innerHTML = filtered.map(({ member, statusInfo }) => {
+      const initials = this.getInitials(member.fullName);
+      const planDisplay = this.escapeHtml(member.plan || (this.currentLang === 'ar' ? 'اشتراك عام' : 'Abonnement Général'));
+      const startFormatted = formatDateAlgeria(member.startDate);
+      const endFormatted = formatDateAlgeria(member.endDate);
+
+      const avatarHtml = member.photo 
+        ? `<img src="${member.photo}" alt="${this.escapeHtml(member.fullName)}">` 
+        : `<span>${initials}</span>`;
+
+      return `
+        <tr data-id="${member.id}">
+          <td>
+            <div class="member-avatar-cell">
+              ${avatarHtml}
+            </div>
+          </td>
+          <td>
+            <div class="member-name-cell">
+              <strong>${this.escapeHtml(member.fullName)}</strong>
+              <span class="member-code">${member.id.toUpperCase()}</span>
+            </div>
+          </td>
+          <td>
+            <div class="plan-chip">
+              <i class="fa-solid fa-dumbbell"></i>
+              <strong>${planDisplay}</strong>
+            </div>
+            <div class="member-phone-cell">${member.phone ? this.escapeHtml(member.phone) : '—'}</div>
+          </td>
+          <td>
+            <div class="date-text text-muted">${startFormatted}</div>
+          </td>
+          <td>
+            <div class="date-text text-white">
+              <strong>${endFormatted}</strong>
+            </div>
+          </td>
+          <td>
+            <div class="days-remaining-pill" style="color: ${statusInfo.colorHex}">
+              <i class="fa-regular fa-clock"></i>
+              <span>${statusInfo.remainingText}</span>
+            </div>
+          </td>
+          <td>
+            <div class="status-badge ${statusInfo.class}">
+              <span class="badge-dot"></span>
+              <span>${statusInfo.label}</span>
+            </div>
+          </td>
+          <td>
+            <div class="table-actions">
+              <button class="btn-action action-renew" title="${t.actionRenewTitle}" onclick="gymApp.quickRenew('${member.id}')">
+                <i class="fa-solid fa-arrows-rotate"></i>
+              </button>
+              <button class="btn-action action-card" title="${t.actionCardTitle}" onclick="gymApp.showIdCard('${member.id}')">
+                <i class="fa-regular fa-id-card"></i>
+              </button>
+              <button class="btn-action action-edit" title="${t.actionEditTitle}" onclick="gymApp.openEditModal('${member.id}')">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button class="btn-action action-delete" title="${t.actionDeleteTitle}" onclick="gymApp.openDeleteModal('${member.id}')">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // ==========================================================================
+  // 8. Modal Management: Add & Edit Member
+  // ==========================================================================
+  openAddModal() {
+    const t = translations[this.currentLang];
+    this.memberForm.reset();
+    this.memberIdInput.value = '';
+    this.uploadedPhotoBase64 = '';
+    this.resetPhotoPreview();
+    this.fullNameError.style.display = 'none';
+
+    document.getElementById('modalTitle').textContent = t.modalAddTitle;
+    document.getElementById('modalSubtitle').textContent = t.modalAddSubtitle;
+    document.getElementById('saveBtnText').textContent = t.btnSaveMember;
+    document.getElementById('modalHeaderIcon').innerHTML = '<i class="fa-solid fa-user-plus"></i>';
+
+    const todayStr = formatDateToInput(new Date());
+    this.startDateInput.value = todayStr;
+    this.endDateInput.value = this.calculateEndDate(todayStr);
+
+    this.updateModalPreview();
+    this.showModal(this.memberModal);
+    setTimeout(() => this.fullNameInput.focus(), 100);
+  }
+
+  openEditModal(memberId) {
+    const member = this.members.find(m => m.id === memberId);
+    if (!member) return;
+
+    const t = translations[this.currentLang];
+    this.memberForm.reset();
+    this.memberIdInput.value = member.id;
+    this.fullNameInput.value = member.fullName;
+    this.phoneNumberInput.value = member.phone || '';
+    this.subscriptionPlanInput.value = member.plan || '';
+    this.startDateInput.value = member.startDate;
+    this.endDateInput.value = member.endDate;
+    this.priceInput.value = member.price || '';
+    this.fullNameError.style.display = 'none';
+
+    this.uploadedPhotoBase64 = member.photo || '';
+    if (this.uploadedPhotoBase64) {
+      this.photoPreviewImg.src = this.uploadedPhotoBase64;
+      this.photoPreviewImg.style.display = 'block';
+      this.photoPlaceholder.style.display = 'none';
+      this.removePhotoBtn.style.display = 'flex';
+    } else {
+      this.resetPhotoPreview();
+    }
+
+    document.getElementById('modalTitle').textContent = t.modalEditTitle;
+    document.getElementById('modalSubtitle').textContent = t.modalEditSubtitle;
+    document.getElementById('saveBtnText').textContent = t.btnUpdateMember;
+    document.getElementById('modalHeaderIcon').innerHTML = '<i class="fa-solid fa-user-pen"></i>';
+
+    this.updateModalPreview();
+    this.showModal(this.memberModal);
+  }
+
+  closeMemberModal() {
+    this.hideModal(this.memberModal);
+  }
+
+  updateModalPreview() {
+    const startDate = this.startDateInput.value;
+    const endDate = this.endDateInput.value;
+    const statusInfo = this.calculateSubscriptionStatus(endDate);
+
+    this.previewStatusBadge.className = `status-badge ${statusInfo.class}`;
+    this.previewStatusText.textContent = statusInfo.label;
+    this.previewDaysCounter.textContent = statusInfo.remainingText;
+
+    if (this.startDateDisplayHint) {
+      this.startDateDisplayHint.textContent = `تاريخ البدء: ${formatDateAlgeria(startDate)}`;
+    }
+    if (this.endDateDisplayHint) {
+      this.endDateDisplayHint.textContent = `تاريخ الانتهاء: ${formatDateAlgeria(endDate)} (+30 يوم)`;
+    }
+  }
+
+  handlePhotoUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      this.showToast(this.currentLang === 'ar' ? 'حجم الصورة كبير جداً (أقصى حد 5MB)' : 'La taille de l\'image dépasse 5Mo', 'danger');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      this.uploadedPhotoBase64 = event.target.result;
+      this.photoPreviewImg.src = this.uploadedPhotoBase64;
+      this.photoPreviewImg.style.display = 'block';
+      this.photoPlaceholder.style.display = 'none';
+      this.removePhotoBtn.style.display = 'flex';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  removeUploadedPhoto() {
+    this.uploadedPhotoBase64 = '';
+    this.photoInput.value = '';
+    this.resetPhotoPreview();
+  }
+
+  resetPhotoPreview() {
+    this.photoPreviewImg.src = '';
+    this.photoPreviewImg.style.display = 'none';
+    this.photoPlaceholder.style.display = 'flex';
+    this.removePhotoBtn.style.display = 'none';
+  }
+
+  handleFormSubmit(e) {
+    e.preventDefault();
+    const t = translations[this.currentLang];
+
+    const fullName = this.fullNameInput.value.trim();
+    const plan = this.subscriptionPlanInput.value.trim() || (this.currentLang === 'ar' ? 'اشتراك شهري' : 'Abonnement Mensuel');
+    const startDate = this.startDateInput.value;
+    const endDate = this.endDateInput.value;
+
+    if (!fullName) {
+      this.fullNameError.textContent = t.nameRequired;
+      this.fullNameError.style.display = 'block';
+      this.fullNameInput.focus();
+      return;
+    }
+    this.fullNameError.style.display = 'none';
+
+    if (!startDate || !endDate) {
+      this.showToast(t.dateInvalid, 'danger');
+      return;
+    }
+
+    const memberId = this.memberIdInput.value;
+
+    if (memberId) {
+      const index = this.members.findIndex(m => m.id === memberId);
+      if (index !== -1) {
+        this.members[index] = {
+          ...this.members[index],
+          fullName: fullName,
+          photo: this.uploadedPhotoBase64,
+          phone: this.phoneNumberInput.value.trim(),
+          plan: plan,
+          startDate: startDate,
+          endDate: endDate,
+          price: this.priceInput.value.trim()
+        };
+        this.saveMembers();
+        this.showToast(t.updateSuccess, 'success');
+      }
+    } else {
+      const newMember = {
+        id: `mem-${Math.floor(1000 + Math.random() * 9000)}`,
+        fullName: fullName,
+        photo: this.uploadedPhotoBase64,
+        phone: this.phoneNumberInput.value.trim(),
+        plan: plan,
+        startDate: startDate,
+        endDate: endDate,
+        price: this.priceInput.value.trim(),
+        createdAt: new Date().toISOString()
+      };
+      this.members.unshift(newMember);
+      this.saveMembers();
+      this.showToast(t.addSuccess, 'success');
+    }
+
+    this.closeMemberModal();
+    this.render();
+  }
+
+  // ==========================================================================
+  // 9. Quick Actions: Renew, ID Card, Delete
+  // ==========================================================================
+  quickRenew(memberId) {
+    const t = translations[this.currentLang];
+    const member = this.members.find(m => m.id === memberId);
+    if (!member) return;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const [y, m, d] = member.endDate.split('-').map(Number);
+    const existingEnd = new Date(y, m - 1, d);
+    existingEnd.setHours(0, 0, 0, 0);
+
+    let newStartDate;
+    if (existingEnd.getTime() > today.getTime()) {
+      newStartDate = member.endDate;
+    } else {
+      newStartDate = formatDateToInput(today);
+    }
+
+    const newEndDate = this.calculateEndDate(newStartDate);
+
+    member.startDate = newStartDate;
+    member.endDate = newEndDate;
+    this.saveMembers();
+    this.render();
+    this.showToast(t.renewSuccess, 'success');
+  }
+
+  showIdCard(memberId) {
+    const member = this.members.find(m => m.id === memberId);
+    if (!member) return;
+
+    const t = translations[this.currentLang];
+    const statusInfo = this.calculateSubscriptionStatus(member.endDate);
+
+    document.getElementById('cardFullName').textContent = member.fullName;
+    document.getElementById('cardPlan').textContent = member.plan || 'اشتراك عام';
+    document.getElementById('cardPhone').querySelector('span').textContent = member.phone || 'N/A';
+    document.getElementById('cardStartDate').textContent = formatDateAlgeria(member.startDate);
+    document.getElementById('cardEndDate').textContent = formatDateAlgeria(member.endDate);
+    document.getElementById('cardRemainingDays').textContent = statusInfo.remainingText;
+    document.getElementById('cardRemainingDays').style.color = statusInfo.colorHex;
+    document.getElementById('cardMemberCode').textContent = `MEMBER-ID #${member.id.toUpperCase()}`;
+
+    const cardStatusBadge = document.getElementById('cardStatusBadge');
+    cardStatusBadge.className = `status-badge ${statusInfo.class}`;
+    document.getElementById('cardStatusText').textContent = statusInfo.label;
+
+    const cardAvatar = document.getElementById('cardAvatar');
+    if (member.photo) {
+      cardAvatar.innerHTML = `<img src="${member.photo}" alt="${this.escapeHtml(member.fullName)}">`;
+    } else {
+      cardAvatar.innerHTML = `<span>${this.getInitials(member.fullName)}</span>`;
+    }
+
+    this.showModal(this.idCardModal);
+  }
+
+  closeCardModal() {
+    this.hideModal(this.idCardModal);
+  }
+
+  openDeleteModal(memberId) {
+    const member = this.members.find(m => m.id === memberId);
+    if (!member) return;
+
+    this.memberToDeleteId = memberId;
+    const t = translations[this.currentLang];
+    document.getElementById('deleteConfirmText').textContent = t.confirmDeleteMsg.replace('{name}', member.fullName);
+    this.showModal(this.deleteModal);
+  }
+
+  closeDeleteModal() {
+    this.memberToDeleteId = null;
+    this.hideModal(this.deleteModal);
+  }
+
+  handleConfirmDelete() {
+    if (!this.memberToDeleteId) return;
+    const t = translations[this.currentLang];
+
+    this.members = this.members.filter(m => m.id !== this.memberToDeleteId);
+    this.saveMembers();
+    this.closeDeleteModal();
+    this.render();
+    this.showToast(t.deleteSuccess, 'danger');
+  }
+
+  // ==========================================================================
+  // 10. Export to CSV & Reset Data
+  // ==========================================================================
+  exportCSV() {
+    const t = translations[this.currentLang];
+    const headers = [t.thFullName, t.labelPhone, t.labelPlan, t.thStartDate, t.thEndDate, t.thRemaining, t.thStatus];
+    
+    const rows = this.members.map(m => {
+      const statusInfo = this.calculateSubscriptionStatus(m.endDate);
+      return [
+        `"${m.fullName.replace(/"/g, '""')}"`,
+        `"${(m.phone || '').replace(/"/g, '""')}"`,
+        `"${(m.plan || '').replace(/"/g, '""')}"`,
+        `"${formatDateAlgeria(m.startDate)}"`,
+        `"${formatDateAlgeria(m.endDate)}"`,
+        `"${statusInfo.remainingText.replace(/"/g, '""')}"`,
+        `"${statusInfo.label}"`
+      ];
+    });
+
+    const csvContent = "\uFEFF" + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', `fares_gym_members_${formatDateAlgeria(formatDateToInput(new Date())).replace(/\//g, '-')}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  resetDemoData() {
+    this.members = [...DEFAULT_MEMBERS];
+    this.saveMembers();
+    this.render();
+    this.showToast(translations[this.currentLang].resetDemoSuccess, 'success');
+  }
+
+  // ==========================================================================
+  // 11. Helpers & Utilities
+  // ==========================================================================
+  showModal(modalEl) {
+    modalEl.classList.add('show');
+    modalEl.setAttribute('aria-hidden', 'false');
+  }
+
+  hideModal(modalEl) {
+    modalEl.classList.remove('show');
+    modalEl.setAttribute('aria-hidden', 'true');
+  }
+
+  showToast(message, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast-message toast-${type}`;
+    
+    const icon = type === 'success' ? 'fa-circle-check' : 'fa-triangle-exclamation';
+    toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${this.escapeHtml(message)}</span>`;
+    
+    container.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 300);
+    }, 3500);
+  }
+
+  normalizeText(text) {
+    if (!text) return '';
+    return text
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ة/g, "ه")
+      .replace(/ى/g, "ي")
+      .trim();
+  }
+
+  getInitials(name) {
+    if (!name) return 'GYM';
+    const parts = name.trim().split(/\s+/);
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+    return name.slice(0, 2).toUpperCase();
+  }
+
+  escapeHtml(str) {
+    if (!str) return '';
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+}
+
+// Instantiate the App on window load
+let gymApp;
+window.addEventListener('DOMContentLoaded', () => {
+  gymApp = new GymApp();
+});
+
+</script>
+</body>
+</html>

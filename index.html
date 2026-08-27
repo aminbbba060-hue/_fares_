@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>_FARES_GYM - لوحة تحكم الاشتراكات | Gestion des Abonnements</title>
+  
+  <!-- Google Fonts: Cairo for Arabic & Plus Jakarta Sans for French/English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+
+  <!-- 1. LOGIN / AUTH GATEWAY SCREEN -->
+  <div class="login-screen-wrapper" id="loginScreen">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo-icon">
+          <i class="fa-solid fa-dumbbell"></i>
+        </div>
+        <h2>_FARES_ <span>GYM</span></h2>
+        <p data-i18n="loginSubtitle">لوحة تحكم المدير - تسجيل الدخول</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="adminPassword" data-i18n="labelPassword">كلمة المرور</label>
+          <div class="input-with-icon password-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input 
+              type="password" 
+              id="adminPassword" 
+              placeholder="أدخل كلمة المرور..." 
+              data-i18n-placeholder="placeholderPassword"
+              autocomplete="current-password"
+              required
+            >
+            <button type="button" class="btn-toggle-password" id="togglePasswordBtn" title="إظهار / إخفاء كلمة المرور">
+              <i class="fa-solid fa-eye" id="togglePasswordIcon"></i>
+            </button>
+          </div>
+          <span class="field-error" id="loginErrorMsg" style="display: none;" data-i18n="wrongPasswordMsg">كلمة المرور غير صحيحة! أعد المحاولة.</span>
+        </div>
+
+        <div class="login-remember-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMeCheckbox" checked>
+            <span data-i18n="rememberMe">تذكر تسجيل الدخول</span>
+          </label>
+          <button type="button" class="btn-lang-login" id="loginLangToggle">
+            <i class="fa-solid fa-globe"></i>
+            <span id="loginLangLabel">Français</span>
+          </button>
+        </div>
+
+        <button type="submit" class="btn-primary btn-login-submit" id="loginSubmitBtn">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span data-i18n="btnLogin">دخول إلى لوحة التحكم</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Main Admin Container (Hidden until authenticated) -->
+  <div class="app-layout" id="appLayout" style="display: none;">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <div class="logo-icon">
+            <i class="fa-solid fa-dumbbell"></i>
+          </div>
+          <div class="brand-text">
+            <h2>_FARES_ <span>GYM</span></h2>
+            <small data-i18n="tagline">نظام إدارة الاشتراكات</small>
+          </div>
+        </div>
+        <button class="btn-close-sidebar" id="closeSidebarBtn" aria-label="Close Sidebar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li class="active">
+            <a href="#dashboard" id="nav-dashboard">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span data-i18n="navDashboard">لوحة التحكم</span>
+            </a>
+          </li>
+          <li>
+            <a href="#members" id="nav-members">
+              <i class="fa-solid fa-users"></i>
+              <span data-i18n="navMembers">قائمة المشتركين</span>
+              <span class="badge-count" id="totalMembersBadge">0</span>
+            </a>
+          </li>
+          <li>
+            <a href="#expiring" id="nav-expiring">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span data-i18n="navExpiring">تنبيهات الانتهاء</span>
+              <span class="badge-count badge-warning-count" id="expiringCountBadge">0</span>
+            </a>
+          </li>
+          <li>
+            <a href="#expired" id="nav-expired">
+              <i class="fa-solid fa-user-xmark"></i>
+              <span data-i18n="navExpired">الاشتراكات المنتهية</span>
+              <span class="badge-count badge-danger-count" id="expiredCountBadge">0</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-quick-actions">
+          <button class="btn-quick-add" id="sidebarAddBtn">
+            <i class="fa-solid fa-user-plus"></i>
+            <span data-i18n="btnNewMember">إضافة مشترك جديد</span>
+          </button>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <!-- Sidebar Security & Logout -->
+        <ul class="sidebar-security-nav">
+          <li>
+            <a href="javascript:void(0)" id="sidebarChangePassBtn">
+              <i class="fa-solid fa-key"></i>
+              <span data-i18n="btnChangePass">تغيير كلمة المرور</span>
+            </a>
+          </li>
+          <li>
+            <a href="javascript:void(0)" id="sidebarLogoutBtn" class="text-rose">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+              <span data-i18n="btnLogout">تسجيل الخروج</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="gym-status-card">
+          <div class="status-indicator online"></div>
+          <div>
+            <div class="status-title" data-i18n="gymSystem">النظام متصل</div>
+            <small id="currentLiveClock">--:--:--</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+      
+      <!-- Top Navbar -->
+      <header class="top-navbar">
+        <div class="nav-left">
+          <button class="btn-toggle-menu" id="toggleMenuBtn" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars-staggered"></i>
+          </button>
+          <div class="header-titles">
+            <h1 data-i18n="pageTitle">إدارة اشتراكات الصالة الرياضية</h1>
+            <p data-i18n="pageSubtitle">متابعة دقيقة، تجديد سهل، وتنبيهات فورية لحالة كل عضو</p>
+          </div>
+        </div>
+
+        <div class="nav-right">
+          
+          <!-- Language Selector -->
+          <div class="lang-switch-container">
+            <button class="btn-lang-toggle" id="langToggleBtn" title="Changer de langue / تغيير اللغة">
+              <i class="fa-solid fa-globe"></i>
+              <span id="currentLangLabel">Français</span>
+            </button>
+          </div>
+
+          <!-- Change Password Button (Desktop) -->
+          <button class="btn-secondary btn-header-action" id="headerChangePassBtn" title="تغيير كلمة المرور">
+            <i class="fa-solid fa-key"></i>
+          </button>
+
+          <!-- Logout Button (Desktop) -->
+          <button class="btn-secondary btn-header-action text-rose" id="headerLogoutBtn" title="تسجيل الخروج">
+            <i class="fa-solid fa-power-off"></i>
+          </button>
+
+          <!-- Quick Add Button (Desktop) -->
+          <button class="btn-primary" id="openAddModalBtn">
+            <i class="fa-solid fa-user-plus"></i>
+            <span data-i18n="btnNewMember">إضافة مشترك جديد</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="content-body">
+        
+        <!-- Quick Stats Cards (KPI) -->
+        <section class="stats-grid">
+          
+          <!-- Card 1: Total Members -->
+          <div class="stat-card" data-filter="all">
+            <div class="stat-card-inner">
+              <div class="stat-info">
+                <span class="stat-label" data-i18n="statTotalMembers">إجمالي المشتركين</span>
+                <h3 class="stat-value" id="statTotalCount">0</h3>
+                <span class="stat-meta" data-i18n="statAllRegistered">مسجلين في النظام</span>
+              </div>
+              <div class="stat-icon icon-blue">
+                <i class="fa-solid fa-users"></i>
+              </div>
+            </div>
+            <div class="stat-bar bg-blue"></div>
+          </div>
+
+          <!-- Card 2: Active Members (Green > 3 days) -->
+          <div class="stat-card cursor-pointer" data-filter="active" id="cardFilterActive">
+            <div class="stat-card-inner">
+              <div class="stat-info">
+                <span class="stat-label" data-i18n="statActiveMembers">الاشتراكات النشطة</span>
+                <h3 class="stat-value text-emerald" id="statActiveCount">0</h3>
+                <span class="stat-meta text-emerald">
+                  <i class="fa-solid fa-circle-check"></i> <span data-i18n="statMoreThan3Days">متبقي أكثر من 3 أيام</span>
+                </span>
+              </div>
+              <div class="stat-icon icon-emerald">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+            </div>
+            <div class="stat-bar bg-emerald"></div>
+          </div>
+
+          <!-- Card 3: Expiring Soon (Yellow <= 3 days) -->
+          <div class="stat-card cursor-pointer" data-filter="expiring" id="cardFilterExpiring">
+            <div class="stat-card-inner">
+              <div class="stat-info">
+                <span class="stat-label" data-i18n="statExpiringMembers">تنتهي قريباً</span>
+                <h3 class="stat-value text-amber" id="statExpiringCount">0</h3>
+                <span class="stat-meta text-amber">
+                  <i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="stat3DaysOrLess">متبقي 3 أيام أو أقل</span>
+                </span>
+              </div>
+              <div class="stat-icon icon-amber">
+                <i class="fa-solid fa-hourglass-half"></i>
+              </div>
+            </div>
+            <div class="stat-bar bg-amber"></div>
+          </div>
+
+          <!-- Card 4: Expired Members (Red <= 0 days) -->
+          <div class="stat-card cursor-pointer" data-filter="expired" id="cardFilterExpired">
+            <div class="stat-card-inner">
+              <div class="stat-info">
+                <span class="stat-label" data-i18n="statExpiredMembers">الاشتراكات المنتهية</span>
+                <h3 class="stat-value text-rose" id="statExpiredCount">0</h3>
+                <span class="stat-meta text-rose">
+                  <i class="fa-solid fa-circle-xmark"></i> <span data-i18n="statExpiredNote">انتهت الـ 30 يوماً</span>
+                </span>
+              </div>
+              <div class="stat-icon icon-rose">
+                <i class="fa-solid fa-user-xmark"></i>
+              </div>
+            </div>
+            <div class="stat-bar bg-rose"></div>
+          </div>
+
+        </section>
+
+        <!-- Status Legend / Info Banner -->
+        <div class="status-legend-bar">
+          <div class="legend-title">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span data-i18n="legendTitle">نظام التتبع بالألوان التلقائي:</span>
+          </div>
+          <div class="legend-items">
+            <div class="legend-chip chip-emerald">
+              <span class="dot"></span>
+              <strong data-i18n="badgeActive">نشط</strong>: <span data-i18n="legendActiveDesc">متبقي أكثر من 3 أيام</span>
+            </div>
+            <div class="legend-chip chip-amber">
+              <span class="dot"></span>
+              <strong data-i18n="badgeExpiring">ينتهي قريباً</strong>: <span data-i18n="legendExpiringDesc">3 أيام أو أقل</span>
+            </div>
+            <div class="legend-chip chip-rose">
+              <span class="dot"></span>
+              <strong data-i18n="badgeExpired">منتهي</strong>: <span data-i18n="legendExpiredDesc">تجاوز تاريخ الانتهاء</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Members Section -->
+        <section class="section-table-container">
+          
+          <!-- Table Controls Header -->
+          <div class="table-header-controls">
+            
+            <!-- Smart Search Bar -->
+            <div class="search-box-wrapper">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input 
+                type="text" 
+                id="memberSearchInput" 
+                class="search-input" 
+                placeholder="ابحث عن المشترك بالاسم فوراً..." 
+                data-i18n-placeholder="searchPlaceholder"
+                autocomplete="off"
+              >
+              <button class="btn-clear-search" id="clearSearchBtn" aria-label="Clear Search" style="display: none;">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <!-- Filter Tabs & Export Buttons -->
+            <div class="filters-and-actions">
+              <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">
+                  <span data-i18n="filterAll">الكل</span>
+                  <span class="tab-badge" id="tabBadgeAll">0</span>
+                </button>
+                <button class="filter-tab" data-filter="active">
+                  <span data-i18n="filterActive">نشط</span>
+                  <span class="tab-badge badge-active" id="tabBadgeActive">0</span>
+                </button>
+                <button class="filter-tab" data-filter="expiring">
+                  <span data-i18n="filterExpiring">ينتهي قريباً</span>
+                  <span class="tab-badge badge-expiring" id="tabBadgeExpiring">0</span>
+                </button>
+                <button class="filter-tab" data-filter="expired">
+                  <span data-i18n="filterExpired">منتهي</span>
+                  <span class="tab-badge badge-expired" id="tabBadgeExpired">0</span>
+                </button>
+              </div>
+
+              <!-- Tools: Export & Reset -->
+              <div class="action-tools">
+                <button class="btn-tool" id="exportCsvBtn" title="تصدير إلى ملف CSV / Exporter CSV">
+                  <i class="fa-solid fa-file-excel"></i>
+                  <span data-i18n="btnExport">تصدير</span>
+                </button>
+                <button class="btn-tool" id="resetDemoBtn" title="إعادة تعيين البيانات التجريبية">
+                  <i class="fa-solid fa-rotate-left"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Members Table Wrapper -->
+          <div class="table-responsive">
+            <table class="members-table" id="membersTable">
+              <thead>
+                <tr>
+                  <th style="width: 70px;" data-i18n="thPhoto">الصورة</th>
+                  <th data-i18n="thFullName">اسم المشترك</th>
+                  <th data-i18n="thPhonePlan">الهاتف والخطة</th>
+                  <th data-i18n="thStartDate">تاريخ البدء</th>
+                  <th data-i18n="thEndDate">تاريخ الانتهاء (+30 يوم)</th>
+                  <th data-i18n="thRemaining">المدة المتبقية</th>
+                  <th data-i18n="thStatus">الحالة واللون</th>
+                  <th style="text-align: center; width: 180px;" data-i18n="thActions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="membersTableBody">
+                <!-- Dynamic Content Injected By JavaScript -->
+              </tbody>
+            </table>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+              <div class="empty-icon">
+                <i class="fa-solid fa-user-slash"></i>
+              </div>
+              <h3 data-i18n="emptyTitle">لا توجد نتائج مطابقة</h3>
+              <p data-i18n="emptySubtitle">جرّب البحث باسم آخر أو أضف مشتركاً جديداً إلى القائمة.</p>
+              <button class="btn-primary" id="emptyAddBtn">
+                <i class="fa-solid fa-user-plus"></i>
+                <span data-i18n="btnNewMember">إضافة مشترك جديد</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Table Footer Info -->
+          <div class="table-footer">
+            <div class="table-info">
+              <span data-i18n="showing">عرض</span>
+              <strong id="displayedCount">0</strong>
+              <span data-i18n="outOf">من إجمالي</span>
+              <strong id="totalTableCount">0</strong>
+              <span data-i18n="membersCountText">مشترك</span>
+            </div>
+            <div class="table-date-ref">
+              <i class="fa-regular fa-calendar-check"></i>
+              <span data-i18n="todayDateLabel">تاريخ اليوم المرجعي:</span>
+              <strong id="referenceDateText">--/--/----</strong>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: Add / Edit Member -->
+  <div class="modal-backdrop" id="memberModal" aria-hidden="true">
+    <div class="modal-container">
+      
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-header-icon" id="modalHeaderIcon">
+            <i class="fa-solid fa-user-plus"></i>
+          </div>
+          <div>
+            <h2 id="modalTitle" data-i18n="modalAddTitle">إضافة مشترك جديد</h2>
+            <p id="modalSubtitle" data-i18n="modalAddSubtitle">أدخل بيانات العضو وسيقوم النظام بحساب فترة الاشتراك تلقائياً</p>
+          </div>
+        </div>
+        <button class="btn-close-modal" id="closeModalBtn" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="memberForm" novalidate>
+        <input type="hidden" id="memberId">
+
+        <div class="modal-body">
+          
+          <!-- Photo Upload & Live Preview Section -->
+          <div class="photo-upload-container">
+            <div class="photo-preview-wrapper" id="photoPreviewWrapper">
+              <img id="photoPreviewImg" src="" alt="Preview" class="photo-preview-img" style="display: none;">
+              <div class="photo-placeholder" id="photoPlaceholder">
+                <i class="fa-solid fa-camera"></i>
+                <span data-i18n="uploadPrompt">صورة المشترك</span>
+              </div>
+              <button type="button" class="btn-remove-photo" id="removePhotoBtn" title="حذف الصورة" style="display: none;">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+
+            <div class="photo-upload-details">
+              <label class="btn-upload-file">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span data-i18n="btnChoosePhoto">اختر صورة من الجهاز</span>
+                <input type="file" id="memberPhotoInput" accept="image/*" style="display: none;">
+              </label>
+              <small class="photo-hint" data-i18n="photoHint">الصيغ المدعومة: JPG, PNG, WEBP (الحد الأقصى 5MB)</small>
+            </div>
+          </div>
+
+          <!-- Form Fields Grid -->
+          <div class="form-grid">
+            
+            <!-- Full Name (Required) -->
+            <div class="form-group full-width">
+              <label for="fullName">
+                <span data-i18n="labelFullName">اسم المشترك الكامل</span> <span class="required-star">*</span>
+              </label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-user"></i>
+                <input 
+                  type="text" 
+                  id="fullName" 
+                  name="fullName"
+                  placeholder="مثال: محمد عبد الله أو Jean Dupont" 
+                  data-i18n-placeholder="placeholderFullName"
+                  required
+                >
+              </div>
+              <span class="field-error" id="fullNameError"></span>
+            </div>
+
+            <!-- Phone Number (Optional) -->
+            <div class="form-group">
+              <label for="phoneNumber" data-i18n="labelPhone">رقم الهاتف</label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-phone"></i>
+                <input 
+                  type="tel" 
+                  id="phoneNumber" 
+                  name="phoneNumber"
+                  placeholder="06 XX XX XX XX" 
+                  dir="ltr"
+                >
+              </div>
+            </div>
+
+            <!-- Subscription Plan Type (Free text input with suggestions) -->
+            <div class="form-group">
+              <label for="subscriptionPlan">
+                <span data-i18n="labelPlan">نوع الاشتراك / الرياضة</span> <span class="required-star">*</span>
+              </label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-dumbbell"></i>
+                <input 
+                  type="text" 
+                  id="subscriptionPlan" 
+                  name="subscriptionPlan"
+                  list="planSuggestions"
+                  placeholder="اكتب نوع الاشتراك (مثال: كمال أجسام، كارديو...)" 
+                  data-i18n-placeholder="placeholderPlan"
+                  required
+                >
+                <datalist id="planSuggestions">
+                  <option value="كمال أجسام (Musculation / Fitness)">
+                  <option value="كارديو وتخسيس (Cardio)">
+                  <option value="اشتراك شهري عادي (1 Mois)">
+                  <option value="اشتراك 3 أشهر (3 Mois)">
+                  <option value="اشتراك سنوي (1 An)">
+                  <option value="كروس فيت (CrossFit)">
+                  <option value="ملاكمة وفنون قتالية (Boxe)">
+                  <option value="اشتراك شامل VIP (Accès Total)">
+                  <option value="حصص خاصة مع مدرب (Coaching)">
+                </datalist>
+              </div>
+              <small class="field-hint" data-i18n="hintPlan">يمكنك كتابة أي نوع أو اختيار من المقترحات</small>
+            </div>
+
+            <!-- Start Date (Defaults to today, editable) -->
+            <div class="form-group">
+              <label for="startDate">
+                <span data-i18n="labelStartDate">تاريخ بدء الاشتراك (يوم/شهر/سنة)</span> <span class="required-star">*</span>
+              </label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-calendar-day"></i>
+                <input 
+                  type="date" 
+                  id="startDate" 
+                  name="startDate"
+                  required
+                >
+              </div>
+              <small class="field-hint" id="startDateDisplayHint">يظهر تاريخ اليوم تلقائياً بصيغة يوم/شهر/سنة (JJ/MM/AAAA)</small>
+            </div>
+
+            <!-- End Date (Calculated automatically +30 days) -->
+            <div class="form-group">
+              <label for="endDate">
+                <span data-i18n="labelEndDate">تاريخ انتهاء الاشتراك (+30 يوم)</span> <span class="required-star">*</span>
+              </label>
+              <div class="input-with-icon auto-calculated">
+                <i class="fa-solid fa-calendar-check"></i>
+                <input 
+                  type="date" 
+                  id="endDate" 
+                  name="endDate"
+                  required
+                >
+                <span class="auto-badge" title="محسوب تلقائياً" data-i18n="autoBadge">+30 يوماً</span>
+              </div>
+              <small class="field-hint" id="endDateDisplayHint">يُحسب تلقائياً بإضافة 30 يوماً دقيقة</small>
+            </div>
+
+            <!-- Price / Fee -->
+            <div class="form-group full-width">
+              <label for="subscriptionPrice" data-i18n="labelPrice">سعر الاشتراك (اختياري)</label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-tag"></i>
+                <input 
+                  type="number" 
+                  id="subscriptionPrice" 
+                  name="subscriptionPrice"
+                  placeholder="مثال: 250 DH / 30 €" 
+                  min="0"
+                >
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Subscription Status Preview in Modal -->
+          <div class="modal-status-preview" id="modalStatusPreview">
+            <div class="preview-header">
+              <i class="fa-solid fa-calculator"></i>
+              <span data-i18n="previewStatusTitle">معاينة حالة الاشتراك فور الحفظ:</span>
+            </div>
+            <div class="preview-badge-row">
+              <div class="status-badge" id="previewStatusBadge">
+                <span class="badge-dot"></span>
+                <span id="previewStatusText">--</span>
+              </div>
+              <div class="preview-days-counter" id="previewDaysCounter">
+                --
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancelModalBtn" data-i18n="btnCancel">إلغاء</button>
+          <button type="submit" class="btn-primary" id="saveMemberBtn">
+            <i class="fa-solid fa-check"></i>
+            <span id="saveBtnText" data-i18n="btnSaveMember">حفظ بيانات المشترك</span>
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- MODAL: Member ID Card / Details (بطاقة المشترك) -->
+  <div class="modal-backdrop" id="idCardModal" aria-hidden="true">
+    <div class="modal-container modal-card-container">
+      <div class="modal-header">
+        <h2 data-i18n="idCardTitle">بطاقة عضوية الصالة الرياضية</h2>
+        <button class="btn-close-modal" id="closeCardModalBtn" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body print-area">
+        <div class="member-gym-card" id="memberGymCard">
+          
+          <div class="card-gym-brand">
+            <div class="card-brand-logo">
+              <i class="fa-solid fa-dumbbell"></i>
+              <span>_FARES_GYM CLUB</span>
+            </div>
+            <div class="card-membership-badge" id="cardStatusBadge">
+              <span class="badge-dot"></span>
+              <span id="cardStatusText">نشط</span>
+            </div>
+          </div>
+
+          <div class="card-profile-section">
+            <div class="card-avatar" id="cardAvatar">
+              <!-- Injected by JS -->
+            </div>
+            <div class="card-meta">
+              <h3 id="cardFullName">اسم المشترك</h3>
+              <p class="card-plan" id="cardPlan">كمال أجسام وللياقة</p>
+              <p class="card-phone" id="cardPhone"><i class="fa-solid fa-phone"></i> <span>0600000000</span></p>
+            </div>
+          </div>
+
+          <div class="card-dates-grid">
+            <div class="card-date-box">
+              <small data-i18n="thStartDate">تاريخ البدء</small>
+              <strong id="cardStartDate">2026-08-27</strong>
+            </div>
+            <div class="card-date-box">
+              <small data-i18n="thEndDate">تاريخ الانتهاء</small>
+              <strong id="cardEndDate">2026-09-26</strong>
+            </div>
+            <div class="card-date-box">
+              <small data-i18n="thRemaining">الأيام المتبقية</small>
+              <strong id="cardRemainingDays" class="text-emerald">30 يوم</strong>
+            </div>
+          </div>
+
+          <div class="card-barcode-footer">
+            <div class="card-code-text" id="cardMemberCode">MEMBER-ID #1029</div>
+            <div class="dummy-barcode">||| | | |||| | ||||| | ||| |||| | |</div>
+          </div>
+
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="closeCardBtn" data-i18n="btnClose">إغلاق</button>
+        <button type="button" class="btn-primary" id="printCardBtn">
+          <i class="fa-solid fa-print"></i>
+          <span data-i18n="btnPrintCard">طباعة البطاقة</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE DIALOG -->
+  <div class="modal-backdrop" id="deleteModal" aria-hidden="true">
+    <div class="modal-container modal-sm">
+      <div class="modal-body text-center p-6">
+        <div class="delete-icon-circle">
+          <i class="fa-solid fa-trash-can"></i>
+        </div>
+        <h3 data-i18n="deleteTitle">تأكيد حذف المشترك</h3>
+        <p class="delete-confirm-text" id="deleteConfirmText">هل أنت متأكد من رغبتك في حذف هذا المشترك؟ لا يمكن التراجع عن هذا الإجراء.</p>
+        <div class="delete-actions">
+          <button type="button" class="btn-secondary" id="cancelDeleteBtn" data-i18n="btnCancel">إلغاء</button>
+          <button type="button" class="btn-danger" id="confirmDeleteBtn" data-i18n="btnConfirmDelete">نعم، احذف</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHANGE ADMIN PASSWORD -->
+  <div class="modal-backdrop" id="changePassModal" aria-hidden="true">
+    <div class="modal-container modal-sm">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-header-icon">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <div>
+            <h2 data-i18n="modalChangePassTitle">تغيير كلمة المرور</h2>
+            <p data-i18n="modalChangePassSubtitle">عيّن كلمة مرور جديدة للوحة تحكم المدير</p>
+          </div>
+        </div>
+        <button class="btn-close-modal" id="closeChangePassModalBtn" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="changePassForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="currentPassInput" data-i18n="labelCurrentPass">كلمة المرور الحالية</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="currentPassInput" placeholder="أدخل كلمة المرور الحالية..." required>
+            </div>
+            <span class="field-error" id="currentPassError" style="display: none;"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="newPassInput" data-i18n="labelNewPass">كلمة المرور الجديدة</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-key"></i>
+              <input type="password" id="newPassInput" placeholder="أدخل كلمة المرور الجديدة..." minlength="4" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmNewPassInput" data-i18n="labelConfirmPass">تأكيد كلمة المرور الجديدة</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-check-double"></i>
+              <input type="password" id="confirmNewPassInput" placeholder="أعد كتابة كلمة المرور..." required>
+            </div>
+            <span class="field-error" id="confirmPassError" style="display: none;"></span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancelChangePassBtn" data-i18n="btnCancel">إلغاء</button>
+          <button type="submit" class="btn-primary">
+            <i class="fa-solid fa-check"></i>
+            <span data-i18n="btnSaveNewPass">حفظ كلمة المرور الجديدة</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MOBILE FLOATING ACTION BUTTON (FAB) -->
+  <button class="mobile-fab-btn" id="mobileFabAddBtn" title="إضافة مشترك جديد" aria-label="Add Member">
+    <i class="fa-solid fa-plus"></i>
+  </button>
+
+  <!-- TOAST NOTIFICATIONS CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
